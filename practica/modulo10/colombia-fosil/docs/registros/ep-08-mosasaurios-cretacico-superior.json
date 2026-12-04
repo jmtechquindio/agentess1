@@ -1,0 +1,160 @@
+{
+  "id": "ep-08-mosasaurios-cretacico-superior",
+  "recordType": "taxon",
+  "title": "Mosasaurios del Cretácico Superior de Colombia — Yaguarasaurus columbianus y Eonatator coellensis",
+  "scientificName": "Yaguarasaurus columbianus Páramo, 1994; Eonatator coellensis Páramo-Fonseca, 2013",
+  "commonNames": [
+    "Yaguarasaurio",
+    "Mosasaurios de Colombia",
+    "Reptiles marinos del Cretácico Superior"
+  ],
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Mosasauridae",
+    "genus": "Yaguarasaurus",
+    "species": "columbianus",
+    "determinationQualifier": "none"
+  },
+  "geologicalAge": {
+    "eon": "Fanerozoico",
+    "era": "Mesozoico",
+    "period": "Cretácico",
+    "epoch": "Cretácico Superior",
+    "stage": "Turoniano–Campaniano",
+    "olderMa": 93.9,
+    "youngerMa": 72.1,
+    "ageBasis": "Niveles marinos del Turoniano (Yaguarasaurus columbianus) y del Campaniano (Eonatator coellensis) según Páramo-Fonseca (2000, 2013)",
+    "uncertainty": "Intervalo combinado de dos especies distintas del Cretácico Superior colombiano; cada taxón corresponde a un piso específico."
+  },
+  "stratigraphy": {
+    "group": "Grupo Villeta",
+    "formation": "Unidades marinas del Turoniano y Campaniano (por precisar formación exacta en revisión)",
+    "member": null,
+    "source": "src-paramo-2000"
+  },
+  "locality": {
+    "country": "Colombia",
+    "department": "Huila y Tolima",
+    "municipality": "Yaguará (Huila) y Coello (Tolima)",
+    "site": "Yaguará (Turoniano) y norte de Coello (Campaniano)",
+    "precision": "municipality",
+    "source": "src-paramo-2013"
+  },
+  "specimen": {
+    "catalogNumber": null,
+    "repositoryInstitution": "Museo Geológico Nacional José Royo y Gómez (SGC), Bogotá (ejemplar exhibido de Yaguarasaurus columbianus)",
+    "material": "Cráneo desarticulado y vértebras cervicales (Yaguarasaurus); esqueleto casi completo articulado con preservación en cavidades (Eonatator coellensis)",
+    "typeStatus": "Material tipo descrito en literatura primaria (pendiente cotejo literal de sigla de catálogo)",
+    "catalogUrl": null
+  },
+  "summary": "Durante el Cretácico Superior (Turoniano–Campaniano), mares epicontinentales cubrieron buena parte del actual valle del Alto Magdalena. En estas rocas se documentaron mosasaurios clave para la paleontología sudamericana: Yaguarasaurus columbianus (Turoniano, Huila), un mosasaurio basal exhibido en el Museo Geológico Nacional José Royo y Gómez, y Eonatator coellensis (Campaniano, norte de Coello, Tolima), descrito en 2013 como el halisaurino más completo conocido hasta entonces en el mundo.",
+  "claims": [
+    {
+      "id": "ep08-c1",
+      "text": "Yaguarasaurus columbianus es un mosasaurio primitivo del Turoniano (Cretácico Superior) de Colombia descrito detalladamente por María E. Páramo-Fonseca (2000) en Historical Biology.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-paramo-2000"
+      ],
+      "supportingLocation": "Historical Biology 14, pp. 121–131 (DOI: 10.1080/10292380009380560)",
+      "status": "supported",
+      "notes": "Cráneo desarticulado y vértebras cervicales exhibidas en el Museo Geológico Nacional José Royo y Gómez, Bogotá."
+    },
+    {
+      "id": "ep08-c2",
+      "text": "Eonatator coellensis fue descrito a partir de un esqueleto casi completo y articulado extraído de capas del Campaniano al norte de Coello (Tolima), con preservación excepcional en sus cavidades.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-paramo-2013"
+      ],
+      "supportingLocation": "Rev. Acad. Colomb. Cienc. Exact. Fis. Nat. 37, pp. 499–518 (resumen oficial)",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep08-c3",
+      "text": "Al momento de su publicación, el ejemplar colombiano de Eonatator coellensis representaba el mosasaurio halisaurino más completo conocido en el mundo y aportó posibles evidencias de ovoviviparidad en mosasaurios.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-paramo-2013"
+      ],
+      "supportingLocation": "Rev. Acad. Colomb. Cienc. Exact. Fis. Nat. 37, pp. 499–518 (resumen oficial)",
+      "status": "supported",
+      "notes": "Presentar la ovoviviparidad como evidencia interpretativa reportada en la fuente primaria."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-paramo-2000",
+      "kind": "primary_article",
+      "title": "Yaguarasaurus columbianus (Reptilia, Mosasauridae), a primitive mosasaur from the Turonian (Upper Cretaceous) of Colombia",
+      "authors": [
+        "Páramo-Fonseca, María E."
+      ],
+      "year": 2000,
+      "publisherOrJournal": "Historical Biology",
+      "doi": "10.1080/10292380009380560",
+      "url": "https://doi.org/10.1080/10292380009380560",
+      "pages": "121-131",
+      "accessedAt": "2026-12-01"
+    },
+    {
+      "id": "src-paramo-2013",
+      "kind": "primary_article",
+      "title": "Eonatator coellensis nov. sp. (Squamata: Mosasauridae), nueva especie del Cretácico Superior de Colombia",
+      "authors": [
+        "Páramo-Fonseca, María Eurídice"
+      ],
+      "year": 2013,
+      "publisherOrJournal": "Revista de la Academia Colombiana de Ciencias Exactas, Físicas y Naturales",
+      "doi": "10.18257/raccefyn.31",
+      "url": "https://doi.org/10.18257/raccefyn.31",
+      "pages": "499-518",
+      "accessedAt": "2026-12-01"
+    }
+  ],
+  "mediaEvidence": [
+    {
+      "id": "ep08-img-yaguarasaurus-skull",
+      "mediaType": "photograph",
+      "role": "documentary_evidence",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yaguarasaurus_columbianus_skull.jpg",
+      "specimenId": "Ejemplar exhibido en Museo Geológico Nacional José Royo y Gómez",
+      "creator": "Rextron",
+      "institution": "Museo Geológico Nacional José Royo y Gómez (SGC), Bogotá",
+      "creditLine": "Rextron vía Wikimedia Commons (Cráneo desarticulado y vértebras cervicales de Yaguarasaurus columbianus, MGN Bogotá)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "rightsStatus": "verified_open",
+      "attributionRequired": true,
+      "accessedAt": "2026-12-01"
+    },
+    {
+      "id": "ep08-img-yaguarasaurus-reconstruction",
+      "mediaType": "reconstruction",
+      "role": "artistic_reconstruction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yaguarasaurus.jpg",
+      "specimenId": null,
+      "creator": "Columbianus",
+      "institution": "Wikimedia Commons",
+      "creditLine": "Columbianus · CC BY-SA 4.0 · Wikimedia Commons (Reconstrucción artística de Yaguarasaurus columbianus)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "rightsStatus": "verified_open",
+      "attributionRequired": true,
+      "accessedAt": "2026-12-01"
+    }
+  ],
+  "editorialStatus": "in_review",
+  "review": {
+    "reviewer": "Equipo Editorial Colombia Fósil",
+    "reviewedAt": "2026-12-01",
+    "decisionNotes": "Ingesta y normalización inicial con fuentes primarias (Páramo-Fonseca, 2000 y 2013) y fotografía real verificada en Wikimedia Commons. Pendiente cotejo de siglas exactas de catálogo en los artículos y aprobación humana para pasar a verified.",
+    "conflicts": []
+  },
+  "createdAt": "2026-12-01T13:40:00-05:00",
+  "updatedAt": "2026-12-01T13:40:00-05:00"
+}

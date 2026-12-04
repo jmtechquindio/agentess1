@@ -1,0 +1,66 @@
+{
+    "id":  "ep-14-eoceno-oligoceno",
+    "title":  "Mamíferos arcaicos y reptiles del Eoceno–Oligoceno",
+    "scientificName":  "Mamíferos arcaicos y reptiles del Eoceno–Oligoceno",
+    "editorialStatus":  "in_review",
+    "summary":  "Testigos de la diversificación de mamíferos nativos sudamericanos, tortugas y cocodrilos antes del levantamiento principal de los Andes.",
+    "geologicalAge":  {
+                          "era":  "Cenozoico",
+                          "period":  "Eoceno-Oligoceno",
+                          "stage":  "Eoceno Medio-Oligoceno",
+                          "olderMa":  48,
+                          "youngerMa":  23
+                      },
+    "stratigraphy":  {
+                         "formation":  "Formación Mugrosa / Esmeraldas / Gualanday"
+                     },
+    "locality":  {
+                     "site":  "Valle Medio del Magdalena y Tolima",
+                     "country":  "Colombia",
+                     "precision":  "unknown"
+                 },
+    "claims":  [
+                   {
+                       "text":  "Testigos de la diversificación de mamíferos nativos sudamericanos, tortugas y cocodrilos antes del levantamiento principal de los Andes.",
+                       "id":  "ep14-c-1",
+                       "claimType":  "historical_context",
+                       "sourceIds":  [
+                                         "ep14-src-1"
+                                     ],
+                       "status":  "partial"
+                   }
+               ],
+    "mediaEvidence":  [
+                          {
+                              "role":  "documentary_evidence",
+                              "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Toxodon_platensis_skull_3.JPG",
+                              "creditLine":  "Wikimedia Commons · Cráneo fósil de notoungulado (referencia comparativa)",
+                              "id":  "ep14-img-1",
+                              "mediaType":  "photograph",
+                              "rightsStatus":  "unknown",
+                              "accessedAt":  "2026-12-03"
+                          },
+                          {
+                              "role":  "artistic_reconstruction",
+                              "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Huilatherium_pluriplicatum.jpg",
+                              "creditLine":  "Wikimedia Commons · Reconstrucción artística de notoungulado sudamericano",
+                              "id":  "ep14-img-2",
+                              "mediaType":  "illustration",
+                              "rightsStatus":  "unknown",
+                              "accessedAt":  "2026-12-03"
+                          }
+                      ],
+    "sources":  [
+                    {
+                        "title":  "Calendario Editorial Geológico — Colombia Fósil (pendiente de cotejo con fuente primaria)",
+                        "year":  2026,
+                        "url":  "https://github.com/jmtechquindio/colombia-fosil",
+                        "id":  "ep14-src-1",
+                        "kind":  "educational",
+                        "accessedAt":  "2026-12-01"
+                    }
+                ],
+    "updatedAt":  "2026-12-01T20:35:51.225Z",
+    "recordType":  "article_topic",
+    "createdAt":  "2026-12-01T20:35:51.225Z"
+}

@@ -1,0 +1,57 @@
+{
+    "id":  "ep-11-carbonifero-permico",
+    "title":  "Braquiópodos y crinoideos del Carbonífero y Pérmico",
+    "scientificName":  "Braquiópodos y crinoideos del Carbonífero y Pérmico",
+    "editorialStatus":  "in_review",
+    "summary":  "Fauna marina de mares someros del Paleozoico tardío en Colombia, con abundantes braquiópodos, briozoos y crinoideos antes de la gran extinción del Pérmico.",
+    "geologicalAge":  {
+                          "era":  "Paleozoico",
+                          "period":  "Carbonífero-Pérmico",
+                          "stage":  "Misisípico-Cisuraliano",
+                          "olderMa":  358.9,
+                          "youngerMa":  272.3
+                      },
+    "stratigraphy":  {
+                         "formation":  "Formación Diamante / Río Palmar"
+                     },
+    "locality":  {
+                     "site":  "Santander, Boyacá y Serranía del Perijá",
+                     "country":  "Colombia",
+                     "precision":  "unknown"
+                 },
+    "claims":  [
+                   {
+                       "text":  "Fauna marina de mares someros del Paleozoico tardío en Colombia, con abundantes braquiópodos, briozoos y crinoideos antes de la gran extinción del Pérmico.",
+                       "id":  "ep11-c-1",
+                       "claimType":  "historical_context",
+                       "sourceIds":  [
+                                         "ep11-src-1"
+                                     ],
+                       "status":  "partial"
+                   }
+               ],
+    "mediaEvidence":  [
+                          {
+                              "role":  "documentary_evidence",
+                              "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Kaibab_Formation_-_fossil_brachiopod_and_crinoid_columnals.jpg",
+                              "creditLine":  "Wikimedia Commons · Braquiópodo y crinoideos fósiles (referencia comparativa)",
+                              "id":  "ep11-img-1",
+                              "mediaType":  "photograph",
+                              "rightsStatus":  "unknown",
+                              "accessedAt":  "2026-12-03"
+                          }
+                      ],
+    "sources":  [
+                    {
+                        "title":  "Calendario Editorial Geológico — Colombia Fósil (pendiente de cotejo con fuente primaria)",
+                        "year":  2026,
+                        "url":  "https://github.com/jmtechquindio/colombia-fosil",
+                        "id":  "ep11-src-1",
+                        "kind":  "educational",
+                        "accessedAt":  "2026-12-01"
+                    }
+                ],
+    "updatedAt":  "2026-12-01T20:35:51.223Z",
+    "recordType":  "article_topic",
+    "createdAt":  "2026-12-01T20:35:51.223Z"
+}

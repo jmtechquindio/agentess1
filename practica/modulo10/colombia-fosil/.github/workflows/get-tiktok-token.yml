@@ -1,0 +1,60 @@
+name: Get TikTok Refresh Token
+
+on:
+  workflow_dispatch:
+    inputs:
+      auth_code:
+        description: 'Código de autorización de TikTok OAuth (?code=...)'
+        required: true
+        type: string
+      redirect_uri:
+        description: 'Redirect URI registrado en TikTok Developer Portal'
+        required: false
+        default: 'https://jmtechquindio.github.io/colombia-fosil-web/oauth/tiktok/'
+        type: string
+
+jobs:
+  exchange-token:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Intercambiar código de TikTok por tokens
+        env:
+          CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          AUTH_CODE: ${{ inputs.auth_code }}
+          REDIRECT_URI: ${{ inputs.redirect_uri }}
+        run: |
+          RESPONSE=$(curl -s -X POST "https://open.tiktokapis.com/v2/oauth/token/" \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            -H "Cache-Control: no-cache" \
+            --data-urlencode "client_key=${CLIENT_KEY}" \
+            --data-urlencode "client_secret=${CLIENT_SECRET}" \
+            --data-urlencode "code=${AUTH_CODE}" \
+            --data-urlencode "grant_type=authorization_code" \
+            --data-urlencode "redirect_uri=${REDIRECT_URI}")
+
+          ACCESS_TOKEN=$(echo "$RESPONSE" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('access_token',''))")
+          REFRESH_TOKEN=$(echo "$RESPONSE" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('refresh_token',''))")
+          SCOPE=$(echo "$RESPONSE" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('scope',''))")
+
+          if [ -z "$ACCESS_TOKEN" ] || [ -z "$REFRESH_TOKEN" ]; then
+            ERR=$(echo "$RESPONSE" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('error_description') or d.get('error') or d)")
+            echo "::error::Error obteniendo tokens de TikTok: $ERR"
+            exit 1
+          fi
+
+          echo "::add-mask::$ACCESS_TOKEN"
+          echo "::add-mask::$REFRESH_TOKEN"
+          echo "TIKTOK_ACCESS_TOKEN=$ACCESS_TOKEN" >> "$GITHUB_ENV"
+          echo "TIKTOK_REFRESH_TOKEN=$REFRESH_TOKEN" >> "$GITHUB_ENV"
+          echo "✅ Tokens de TikTok obtenidos. Scopes activos: $SCOPE"
+
+      - name: Guardar secretos de TikTok en GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+          TIKTOK_ACCESS_TOKEN: ${{ env.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_REFRESH_TOKEN: ${{ env.TIKTOK_REFRESH_TOKEN }}
+        run: |
+          printf '%s' "$TIKTOK_ACCESS_TOKEN" | gh secret set TIKTOK_ACCESS_TOKEN -R jmtechquindio/colombia-fosil
+          printf '%s' "$TIKTOK_REFRESH_TOKEN" | gh secret set TIKTOK_REFRESH_TOKEN -R jmtechquindio/colombia-fosil
+          echo "✅ TIKTOK_ACCESS_TOKEN y TIKTOK_REFRESH_TOKEN guardados en GitHub Secrets"

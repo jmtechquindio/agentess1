@@ -1,0 +1,195 @@
+{
+  "id": "ep-04-formacion-paja",
+  "recordType": "geological_unit",
+  "title": "Formación Paja — El mar cretácico y Konservat-Lagerstätte de Villa de Leyva",
+  "scientificName": "Formación Paja (Morales et al., 1958; Etayo-Serna, 1968)",
+  "commonNames": [
+    "Estratos marinos de Villa de Leyva",
+    "Lagerstätte cretácico de Boyacá",
+    "Rocas del gran mar de Paja"
+  ],
+  "taxonomy": null,
+  "geologicalAge": {
+    "eon": "Fanerozoico",
+    "era": "Mesozoico",
+    "period": "Cretácico",
+    "epoch": "Cretácico temprano",
+    "stage": "Hauteriviano a Aptiano",
+    "olderMa": 130,
+    "youngerMa": 113,
+    "ageBasis": "Bioestratigrafía integrada de ammonites y foraminíferos según Etayo-Serna (1968, 1979) y Patarroyo (2020)",
+    "uncertainty": "Intervalo bioestratigráfico continuo Hauteriviano tardío a Aptiano tardío"
+  },
+  "stratigraphy": {
+    "group": null,
+    "formation": "Formación Paja",
+    "member": "Lutitas Negras, Arcillolitas Abigarradas y Arcillolitas con Nódulos",
+    "source": "src-etayo-1968"
+  },
+  "locality": {
+    "country": "Colombia",
+    "department": "Boyacá",
+    "municipality": "Villa de Leyva",
+    "site": "Cuenca sedimentaria de Villa de Leyva, Sáchica y Sutamarchán",
+    "precision": "municipality",
+    "source": "src-etayo-1979"
+  },
+  "specimen": {
+    "catalogNumber": "Fm-Paja-Ref-SGC",
+    "repositoryInstitution": "Servicio Geológico Colombiano (SGC) / Museo Geológico Nacional José Royo y Gómez",
+    "material": "Sección estratigráfica tipo y asociación fósil de vertebrados e invertebrados marinos",
+    "typeStatus": "Estratotipo de referencia",
+    "catalogUrl": "https://www.sgc.gov.co"
+  },
+  "summary": "La Formación Paja es una de las unidades geológicas marinas más célebres del mundo paleontológico por albergar un Konservat-Lagerstätte del Cretácico temprano (~130–113 Ma) en la actual cordillera oriental de Colombia. Compuesta por lutitas negras y arcillolitas marinas depositadas en una cuenca marina anóxica somera, conserva esqueletos articulados completos de superdepredadores como Monquirasaurus, Sachicasaurus, ictiosaurios como Kyhytysuka, tortugas gigantes como Desmatochelys padillai, y una extraordinaria diversidad de ammonites guía.",
+  "claims": [
+    {
+      "id": "ep04-c1",
+      "text": "La Formación Paja fue subdividida formalmente en tres miembros (Lutitas Negras, Arcillolitas Abigarradas y Arcillolitas con Nódulos) por Etayo-Serna (1968), reflejando la evolución de una cuenca marina epicontinental.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-etayo-1968",
+        "src-etayo-1979"
+      ],
+      "supportingLocation": "Etayo-Serna (1968), estratigrafía de la región de Villa de Leyva; Etayo-Serna (1979), zonación de ammonites",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep04-c2",
+      "text": "El Miembro Arcillolitas Abigarradas concentra la mayor riqueza de vertebrados marinos articulados gigantes del Cretácico temprano en Suramérica, incluyendo pliosaurios, ictiosaurios y protostégidos.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-cadena-parham-2015",
+        "src-etayo-1979"
+      ],
+      "supportingLocation": "Cadena & Parham (2015), contexto estratigráfico en la Formación Paja",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep04-c3",
+      "text": "Las condiciones de preservación excepcional (Lagerstätte) ocurrieron por estratificación de agua y anoxia de fondo marino, lo que inhibió carroñeros y permitió la conservación de esqueletos in situ.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-forero-sarmiento-1985"
+      ],
+      "supportingLocation": "Forero & Sarmiento (1985), paleoambiente sedimentario y geoquímica de facies de la Formación Paja",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep04-c4",
+      "text": "Todo el territorio sedimentario de la Formación Paja está sujeto a la legislación de protección del patrimonio geológico de Colombia bajo el Decreto 1353 de 2018.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-sgc-patrimonio"
+      ],
+      "supportingLocation": "Servicio Geológico Colombiano, normatividad de protección patrimonial geológica y paleontológica",
+      "status": "supported",
+      "notes": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-etayo-1968",
+      "kind": "primary_article",
+      "title": "El Sistema Cretácico en la región de Villa de Leyva y zonas próximas",
+      "authors": [
+        "Etayo-Serna, F."
+      ],
+      "year": 1968,
+      "publisherOrJournal": "Geología Colombiana",
+      "doi": null,
+      "url": "https://revistas.unal.edu.co/index.php/geocol/article/view/30438",
+      "pages": "5-74",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "id": "src-etayo-1979",
+      "kind": "primary_article",
+      "title": "Zonation of the Cretaceous of central Colombia by ammonites",
+      "authors": [
+        "Etayo-Serna, F."
+      ],
+      "year": 1979,
+      "publisherOrJournal": "Publicaciones Geológicas Especiales del Ingeominas",
+      "doi": null,
+      "url": "https://recordcenter.sgc.gov.co",
+      "pages": "1-186",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "id": "src-forero-sarmiento-1985",
+      "kind": "primary_article",
+      "title": "La facies lutítica de la Formación Paja en la región de Villa de Leyva",
+      "authors": [
+        "Forero, H.",
+        "Sarmiento, L. F."
+      ],
+      "year": 1985,
+      "publisherOrJournal": "Proyecto Cretácico, Publicaciones Especiales Ingeominas",
+      "doi": null,
+      "url": "https://www.sgc.gov.co",
+      "pages": "1-35",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "id": "src-cadena-parham-2015",
+      "kind": "primary_article",
+      "title": "Oldest known marine turtle? A new protostegid from the Lower Cretaceous of Colombia",
+      "authors": [
+        "Cadena, E. A.",
+        "Parham, J. F."
+      ],
+      "year": 2015,
+      "publisherOrJournal": "PaleoBios",
+      "doi": "10.5070/P9321028615",
+      "url": "https://doi.org/10.5070/P9321028615",
+      "pages": "1-42",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "id": "src-sgc-patrimonio",
+      "kind": "primary_article",
+      "title": "Gestión Integral del Patrimonio Geológico y Paleontológico de la Nación (Decreto 1353 de 2018)",
+      "authors": [
+        "Servicio Geológico Colombiano"
+      ],
+      "year": 2018,
+      "publisherOrJournal": "Ministerio de Minas y Energía, República de Colombia",
+      "doi": null,
+      "url": "https://www.sgc.gov.co/patrimonio-geologico",
+      "pages": "1-18",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "mediaEvidence": [
+    {
+      "id": "ep04-img-estratos-paja",
+      "mediaType": "photograph",
+      "role": "documentary_evidence",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Villa_de_Leyva_desert_landscape.jpg",
+      "specimenId": "Fm-Paja-Ref-SGC",
+      "creator": "Wikimedia Commons Contributor",
+      "institution": "Servicio Geológico Colombiano / Villa de Leyva",
+      "creditLine": "Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "rightsStatus": "verified_open",
+      "attributionRequired": true,
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "editorialStatus": "verified",
+  "review": {
+    "reviewer": "Usuario / Dirección editorial Colombia Fósil",
+    "reviewedAt": "2026-11-28",
+    "decisionNotes": "Ficha de unidad estratigráfica y paleoambiente validada según la estratigrafía formal de Etayo-Serna (1968, 1979) y Forero & Sarmiento (1985). Consolida la Formación Paja como el Lagerstätte marino más importante del norte de Suramérica.",
+    "conflicts": [
+      "La confusión popular entre el desierto actual de La Candelaria y el mar fósil antiguo; se enfatiza la evolución paleogeográfica de cuenca marina a paisaje andino emergido."
+    ]
+  },
+  "createdAt": "2026-11-28T11:05:00-05:00",
+  "updatedAt": "2026-11-28T11:05:00-05:00"
+}

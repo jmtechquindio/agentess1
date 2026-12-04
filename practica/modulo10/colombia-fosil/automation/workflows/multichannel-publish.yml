@@ -1,0 +1,112 @@
+name: Multichannel publish (Human approved)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: 'Knowledge record ID (e.g. ep-01-titanoboa-cerrejonensis)'
+        required: true
+        type: string
+      decision:
+        description: 'Approval decision (approved/rejected)'
+        required: true
+        type: choice
+        options:
+          - approved
+          - rejected
+      video_url:
+        description: 'Public HTTPS MP4 URL (9:16) for social APIs when ready'
+        required: false
+        default: ''
+        type: string
+      telegram_chat_id:
+        description: 'Approver Telegram chat ID for audit trail'
+        required: false
+        default: ''
+        type: string
+      telegram_message_id:
+        description: 'Telegram message ID for audit trail'
+        required: false
+        default: ''
+        type: string
+      whatsapp_message_id:
+        description: 'Legacy WhatsApp message ID for audit trail'
+        required: false
+        default: ''
+        type: string
+      approver_phone:
+        description: 'Legacy approver WhatsApp phone digits'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run gated multichannel publisher
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+          APPROVAL_DECISION: ${{ inputs.decision }}
+          VIDEO_URL: ${{ inputs.video_url }}
+          COLOMBIA_FOSIL_BLOG_BASE: https://jmtechquindio.github.io/colombia-fosil-web
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ inputs.telegram_chat_id || secrets.TELEGRAM_CHAT_ID }}
+          WEB_REPO_DISPATCH_TOKEN: ${{ secrets.WEB_REPO_DISPATCH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN || secrets.YOUTUBE_REFRESH_TOKEN }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+        run: |
+          node automation/publish/run-multichannel-publish.mjs \
+            --episode "$EPISODE_ID" \
+            --decision "$APPROVAL_DECISION" \
+            --report-path "publish_report_${EPISODE_ID}.json"
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-report-${{ inputs.episode_id }}
+          path: publish_report_*.json
+
+      - name: Notify Telegram on Workflow Failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ inputs.telegram_chat_id || secrets.TELEGRAM_CHAT_ID }}
+          EPISODE_ID: ${{ inputs.episode_id }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          node -e "
+            const token = process.env.TELEGRAM_BOT_TOKEN;
+            const chat = process.env.TELEGRAM_CHAT_ID;
+            const ep = process.env.EPISODE_ID;
+            const runId = process.env.RUN_ID;
+            if (!token || !chat) process.exit(0);
+            const text = '🚨 <b>ALERTA · Fallo crítico en pipeline de publicación</b>\n\n' +
+              'Se produjo un error inesperado al procesar el episodio <code>' + ep + '</code> en GitHub Actions.\n\n' +
+              '• <b>Ejecución:</b> #' + runId + '\n' +
+              '• <b>Log de auditoría:</b> <a href=\"https://github.com/jmtechquindio/colombia-fosil/actions/runs/' + runId + '\">Ver detalles del error</a>\n\n' +
+              'La publicación se ha detenido por seguridad para evitar envíos defectuosos.';
+            fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ chat_id: chat, text, parse_mode: 'HTML', disable_web_page_preview: true })
+            }).then(() => console.log('Telegram failure notification sent')).catch(console.error);
+          "

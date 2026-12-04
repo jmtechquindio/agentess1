@@ -1,0 +1,173 @@
+{
+  "id": "ep-02-monquirasaurus-boyacensis",
+  "recordType": "taxon",
+  "title": "Monquirasaurus boyacensis — Pliosaurio del Cretácico temprano de Villa de Leyva",
+  "scientificName": "Monquirasaurus boyacensis (Hampe, 1992) Noè & Gómez-Pérez, 2021",
+  "commonNames": [
+    "Monquirasaurus",
+    "El Fósil de Monquirá",
+    "Pliosaurio de Villa de Leyva"
+  ],
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Plesiosauria",
+    "family": "Pliosauridae",
+    "genus": "Monquirasaurus",
+    "species": "boyacensis",
+    "determinationQualifier": "none"
+  },
+  "geologicalAge": {
+    "eon": "Fanerozoico",
+    "era": "Mesozoico",
+    "period": "Cretácico",
+    "epoch": "Cretácico temprano",
+    "stage": "Aptiano",
+    "olderMa": 120,
+    "youngerMa": 115,
+    "ageBasis": "Bioestratigrafía y estratigrafía de la Formación Paja según Noè & Gómez-Pérez (2021)",
+    "uncertainty": "Intervalo Aptiano temprano-medio documentado para el Miembro Arcillolitas Abigarradas"
+  },
+  "stratigraphy": {
+    "group": null,
+    "formation": "Formación Paja",
+    "member": "Miembro Arcillolitas Abigarradas",
+    "source": "src-noe-gomezperez-2021"
+  },
+  "locality": {
+    "country": "Colombia",
+    "department": "Boyacá",
+    "municipality": "Villa de Leyva",
+    "site": "Vereda Monquirá, Museo Comunitario El Fósil",
+    "precision": "site",
+    "source": "src-noe-gomezperez-2021"
+  },
+  "specimen": {
+    "catalogNumber": "JVP-001",
+    "repositoryInstitution": "Museo Comunitario El Fósil (Junta de Vecinos de Monquirá), Villa de Leyva, Boyacá, Colombia",
+    "material": "Esqueleto articulado casi completo conservado in situ en matriz de roca",
+    "typeStatus": "Holotipo",
+    "catalogUrl": null
+  },
+  "summary": "Pliosaurio gigante del Cretácico temprano (Aptiano, ~120–115 Ma) descubierto en 1977 en la vereda Monquirá de Villa de Leyva, Boyacá. El holotipo JVP-001 conserva un esqueleto articulado in situ con un cráneo de ~2.45 a 2.65 m y una longitud corporal estimada de 9.3 a 10.0 m. Descrito inicialmente como Kronosaurus boyacensis por Hampe (1992), fue reasignado al nuevo género Monquirasaurus por Noè & Gómez-Pérez (2021) debido a diferencias morfológicas craneales y mandibulares frente al taxón australiano Kronosaurus queenslandicus.",
+  "claims": [
+    {
+      "id": "ep02-c1",
+      "text": "El holotipo de Monquirasaurus boyacensis (JVP-001) fue descubierto en 1977 en la vereda Monquirá, municipio de Villa de Leyva, departamento de Boyacá, Colombia.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-noe-gomezperez-2021",
+        "src-hampe-1992"
+      ],
+      "supportingLocation": "Noè & Gómez-Pérez (2021), Cretaceous Research 126, 104885, sección de historia del espécimen JVP-001",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep02-c2",
+      "text": "El espécimen proviene del Miembro Arcillolitas Abigarradas de la Formación Paja, datado en el Cretácico temprano (Aptiano, ~120–115 Ma).",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-noe-gomezperez-2021"
+      ],
+      "supportingLocation": "Noè & Gómez-Pérez (2021), contexto geológico y bioestratigráfico de la Formación Paja",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep02-c3",
+      "text": "El esqueleto se conserva articulado in situ en el Museo Comunitario El Fósil, construido alrededor del hallazgo por la comunidad local de Monquirá.",
+      "claimType": "observation",
+      "sourceIds": [
+        "src-noe-gomezperez-2021"
+      ],
+      "supportingLocation": "Noè & Gómez-Pérez (2021), descripción del museo in situ y custodia comunitaria",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep02-c4",
+      "text": "La revisión osteológica de Noè & Gómez-Pérez (2021) reclasificó el taxón en su propio género Monquirasaurus, separándolo de Kronosaurus y estimando una longitud total del animal entre 9.3 y 10.0 metros.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-noe-gomezperez-2021"
+      ],
+      "supportingLocation": "Noè & Gómez-Pérez (2021), diagnosis sistemática y estimación alométrica corporal",
+      "status": "supported",
+      "notes": "Desmiente mitos populares de 15 o 20 metros de longitud."
+    },
+    {
+      "id": "ep02-c5",
+      "text": "Monquirasaurus boyacensis era un superdepredador ápice del mar cretácico colombiano con un cráneo de 2.45 a 2.65 metros provisto de dientes cónicos robustos adaptados para capturar vertebrados marinos y cefalópodos.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-noe-gomezperez-2021",
+        "src-hampe-1992"
+      ],
+      "supportingLocation": "Noè & Gómez-Pérez (2021) y Hampe (1992), descripción de anatomía dentaria y proporciones craneales",
+      "status": "supported",
+      "notes": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-noe-gomezperez-2021",
+      "kind": "primary_article",
+      "title": "Giant pliosaurid plesiosaurs from the Lower Cretaceous of Colombia",
+      "authors": [
+        "Noè, L. F.",
+        "Gómez-Pérez, M."
+      ],
+      "year": 2021,
+      "publisherOrJournal": "Cretaceous Research",
+      "doi": "10.1016/j.cretres.2021.104885",
+      "url": "https://doi.org/10.1016/j.cretres.2021.104885",
+      "pages": "104885",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "id": "src-hampe-1992",
+      "kind": "primary_article",
+      "title": "Ein großwüchsiger Pliosauride (Reptilia: Plesiosauria) aus der Unterkreide (oberes Aptium) von Kolumbien",
+      "authors": [
+        "Hampe, O."
+      ],
+      "year": 1992,
+      "publisherOrJournal": "Courier Forschungsinstitut Senckenberg",
+      "doi": null,
+      "url": "https://www.senckenberg.de/de/wissenschaft/publikationen/courier-forschungsinstitut-senckenberg/",
+      "pages": "1-32",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "mediaEvidence": [
+    {
+      "id": "ep02-img-holotype-museum",
+      "mediaType": "photograph",
+      "role": "documentary_evidence",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Kronosaurus_boyacensis_fossil.jpg",
+      "specimenId": "JVP-001",
+      "creator": "Edward M Johnson",
+      "institution": "Museo Comunitario El Fósil, Monquirá, Villa de Leyva",
+      "creditLine": "Edward M Johnson vía Wikimedia Commons (CC BY-SA 2.0)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "rightsStatus": "verified_open",
+      "attributionRequired": true,
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "editorialStatus": "verified",
+  "review": {
+    "reviewer": "Usuario / Dirección editorial Colombia Fósil",
+    "reviewedAt": "2026-11-28",
+    "decisionNotes": "Ficha creada y aprobada con base en la revisión taxonómica formal de Noè & Gómez-Pérez (2021) y el holotipo JVP-001 preservado in situ en el Museo El Fósil de Monquirá. Se descartan las medidas exageradas populares (15–20 m) y la asignación obsoleta a Kronosaurus.",
+    "conflicts": [
+      "Medidas populares no científicas en guías turísticas afirman longitudes de hasta 15 o 20 m; la medida osteológica rigurosa de Noè & Gómez-Pérez (2021) indica 9.3 a 10.0 m.",
+      "La denominación popular 'El Fósil' o 'Kronosaurus' sigue vigente en cartelería turística; el artículo científico aclara la prioridad taxonómica de Monquirasaurus."
+    ]
+  },
+  "createdAt": "2026-11-28T08:50:00-05:00",
+  "updatedAt": "2026-11-28T08:50:00-05:00"
+}

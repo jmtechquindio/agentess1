@@ -1,0 +1,146 @@
+{
+  "id": "ep-06-pterosauria-rosablanca",
+  "recordType": "specimen",
+  "title": "Pterosaurios del Cretácico Inferior de Colombia — Formación Rosablanca",
+  "scientificName": "Pterodactyloidea indet. / Ornithocheiridae indet.",
+  "commonNames": [
+    "Pterosaurios del Cretácico Inferior de Colombia",
+    "Reptiles voladores de Zapatoca"
+  ],
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Pterosauria",
+    "family": "Ornithocheiridae",
+    "genus": null,
+    "species": null,
+    "determinationQualifier": "indet."
+  },
+  "geologicalAge": {
+    "eon": "Fanerozoico",
+    "era": "Mesozoico",
+    "period": "Cretácico",
+    "epoch": "Cretácico Inferior",
+    "stage": "Valanginiano",
+    "olderMa": 139.8,
+    "youngerMa": 132.9,
+    "ageBasis": "Asignación estratigráfica de la Formación Rosablanca citada en Cadena et al. (2020) (~135 Ma)",
+    "uncertainty": "Rango exacto de las capas portadoras en Zapatoca y Cundinamarca sujeto a cotejo del PDF completo."
+  },
+  "stratigraphy": {
+    "group": null,
+    "formation": "Formación Rosablanca",
+    "member": null,
+    "source": "src-cadena-2020"
+  },
+  "locality": {
+    "country": "Colombia",
+    "department": "Santander",
+    "municipality": "Zapatoca",
+    "site": "Afloramientos de la Formación Rosablanca cerca de Zapatoca (el estudio incluye además un tercer ejemplar de Cundinamarca)",
+    "precision": "municipality",
+    "source": "src-cadena-2020"
+  },
+  "specimen": {
+    "catalogNumber": "UR-CP-0002 (mandíbula); UR-CP-0003 (falange alar)",
+    "repositoryInstitution": "Universidad del Rosario (Colección Paleontológica, Bogotá)",
+    "material": "Fragmento parcial de rama mandibular izquierda (UR-CP-0002) y porción proximal de falange alar (UR-CP-0003)",
+    "typeStatus": "Ejemplares referidos / figurados",
+    "catalogUrl": null
+  },
+  "summary": "Primer registro oficial de pterosaurios en Colombia, publicado por Cadena, Unwin & Martill (2020) con material fragmentario de Zapatoca (Santander, Formación Rosablanca, Valanginiano) depositado en la Universidad del Rosario y un tercer registro de Cundinamarca.",
+  "claims": [
+    {
+      "id": "ep06-c1",
+      "text": "Cadena, Unwin & Martill (2020) documentaron los primeros registros oficiales de pterosaurios en Colombia en la Formación Rosablanca (Valanginiano, Cretácico Inferior).",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-cadena-2020"
+      ],
+      "supportingLocation": "Cretaceous Research 114: 104526 (DOI verificado; pendiente cotejo de páginas/figuras exactas en texto completo)",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep06-c2",
+      "text": "El material de Zapatoca (Santander) incluye una porción parcial de mandíbula izquierda atribuida a Ornithocheiridae (UR-CP-0002) y un fragmento proximal de falange alar referido tentativamente a Ornithocheiroidea (UR-CP-0003), conservados en la Universidad del Rosario.",
+      "claimType": "observation",
+      "sourceIds": [
+        "src-cadena-2020"
+      ],
+      "supportingLocation": "Cretaceous Research 114: 104526 (códigos UR-CP-0002 y UR-CP-0003 verificados en resumen/fuentes secundarias del estudio; cotejar en PDF completo)",
+      "status": "partial",
+      "notes": "No asignar nombre de especie ni reconstruir crestas o envergaduras no sustentadas por fragmentos aislados."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-cadena-2020",
+      "kind": "primary_article",
+      "title": "Lower Cretaceous pterosaurs from Colombia",
+      "authors": [
+        "Cadena, E.-A.",
+        "Unwin, D. M.",
+        "Martill, D. M."
+      ],
+      "year": 2020,
+      "publisherOrJournal": "Cretaceous Research",
+      "doi": "10.1016/j.cretres.2020.104526",
+      "url": "https://doi.org/10.1016/j.cretres.2020.104526",
+      "pages": "104526",
+      "accessedAt": "2026-11-27"
+    }
+  ],
+  "mediaEvidence": [
+    {
+      "id": "ep06-img-anhanguera-skull-ref",
+      "mediaType": "photograph",
+      "role": "documentary_evidence",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anhanguera_santanae_-_skull.jpg",
+      "institution": "Wikimedia Commons",
+      "creditLine": "Wikimedia Commons · Cráneo fósil de pterosaurio anhanguérido (referencia anatómica)",
+      "rightsStatus": "unknown",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "id": "ep06-img-ornithocheirid-conway-ccbysa",
+      "mediaType": "illustration",
+      "role": "contextual",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Anhanguera_piscator_jconway.jpg",
+      "specimenId": null,
+      "creator": "John Conway",
+      "institution": "Wikimedia Commons",
+      "creditLine": "John Conway (CC BY-SA 3.0, Wikimedia Commons) — recurso contextual de ornitocheirido (Anhanguera piscator), no corresponde a los ejemplares colombianos UR-CP-0002/0003",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "rightsStatus": "verified_open",
+      "attributionRequired": true,
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "id": "ep06-img-ornithocheirid-skeletal-ccbysa",
+      "mediaType": "illustration",
+      "role": "contextual",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Ludodactylus_sibbicki_skeletal_reconstruction.png",
+      "specimenId": null,
+      "creator": "Red Natters",
+      "institution": "Wikimedia Commons",
+      "creditLine": "Red Natters (CC BY-SA 4.0, Wikimedia Commons) — reconstrucción esquelética comparativa de ornitocheirido, no corresponde a UR-CP-0002/0003",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "verified_open",
+      "attributionRequired": true,
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "editorialStatus": "verified",
+  "review": {
+    "reviewer": "Aprobación humana vía Telegram (guion ep-06)",
+    "reviewedAt": "2026-11-28",
+    "decisionNotes": "Guion aprobado por el usuario tras revisión en Telegram. Mantiene cautela taxonómica estricta (Ornithocheiridae indet.), códigos UR-CP-0002 / UR-CP-0003 (Cadena et al., 2020) sin afirmar medidas no verificadas, y rotula los recursos de Wikimedia Commons como reconstrucción artística / recurso contextual.",
+    "conflicts": []
+  },
+  "createdAt": "2026-11-27T08:55:00-05:00",
+  "updatedAt": "2026-11-28T19:03:00-05:00"
+}

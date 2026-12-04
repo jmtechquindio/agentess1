@@ -1,0 +1,107 @@
+name: Backfill Syndication from EP-01 (Blogger, Medium & New Channels)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: 'Comma-separated episode IDs in order (starts at ep-01)'
+        required: true
+        default: 'ep-01-titanoboa-cerrejonensis,ep-02-monquirasaurus-boyacensis,ep-03-ammonoidea,ep-04-formacion-paja,ep-05-pterygotus-cf-bolivianus,ep-06-pterosauria-rosablanca,ep-07-padillasaurus-leivaensis,ep-09-purussaurus-neivensis'
+        type: string
+      channels:
+        description: 'Comma-separated target channels (all, or e.g. tiktok,facebook,instagram)'
+        required: false
+        default: 'all'
+        type: string
+      include_youtube:
+        description: 'Also upload to YouTube Shorts (false skips already published ep-01..ep-06)'
+        required: false
+        default: false
+        type: boolean
+      delay_seconds:
+        description: 'Delay between episodes to respect TikTok (6/min) and Blogger rate limits'
+        required: false
+        default: '15'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  syndicate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run sequential publication starting from ep-01
+        env:
+          EPISODES_LIST: ${{ inputs.episodes }}
+          TARGET_CHANNELS: ${{ inputs.channels || 'all' }}
+          DELAY_SECONDS: ${{ inputs.delay_seconds || '15' }}
+          INCLUDE_YOUTUBE: ${{ inputs.include_youtube }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COLOMBIA_FOSIL_BLOG_BASE: https://jmtechquindio.github.io/colombia-fosil-web
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOGGER_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          MEDIUM_INTEGRATION_TOKEN: ${{ secrets.MEDIUM_INTEGRATION_TOKEN }}
+          MEDIUM_AUTHOR_ID: ${{ secrets.MEDIUM_AUTHOR_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL || 'PUBLIC_TO_EVERYONE' }}
+          TIKTOK_ROTATED_ENV_FILE: ${{ runner.temp }}/tiktok_rotated.env
+          YT_CLIENT_ID: ${{ inputs.include_youtube && secrets.YOUTUBE_CLIENT_ID || '' }}
+          YT_CLIENT_SECRET: ${{ inputs.include_youtube && secrets.YOUTUBE_CLIENT_SECRET || '' }}
+          YT_REFRESH_TOKEN: ${{ inputs.include_youtube && secrets.YOUTUBE_REFRESH_TOKEN || '' }}
+        run: |
+          FIRST=1
+          for ep in ${EPISODES_LIST//,/ }; do
+            if [ "$FIRST" -eq 0 ] && [ "${DELAY_SECONDS:-0}" -gt 0 ]; then
+              echo "Waiting ${DELAY_SECONDS}s before next episode..."
+              sleep "$DELAY_SECONDS"
+            fi
+            FIRST=0
+            echo "=== Publishing $ep (channels=$TARGET_CHANNELS) ==="
+            node automation/publish/run-multichannel-publish.mjs \
+              --episode "$ep" \
+              --decision approved \
+              --channels "$TARGET_CHANNELS" \
+              --report-path "backfill_${ep}.json"
+          done
+
+      - name: Persist rotated TikTok tokens if refreshed
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+          ROTATED_FILE: ${{ runner.temp }}/tiktok_rotated.env
+        run: |
+          if [ -f "$ROTATED_FILE" ] && [ -n "$GH_TOKEN" ]; then
+            while IFS='=' read -r key val; do
+              if [ -n "$key" ] && [ -n "$val" ]; then
+                printf '%s' "$val" | gh secret set "$key" -R jmtechquindio/colombia-fosil
+              fi
+            done < "$ROTATED_FILE"
+            rm -f "$ROTATED_FILE"
+            echo "✅ Rotated TikTok secrets updated."
+          fi
+
+      - name: Upload backfill reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backfill-syndication-reports
+          path: backfill_*.json

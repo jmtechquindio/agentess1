@@ -1,0 +1,39 @@
+name: Send Video Approval to Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: 'Knowledge record ID (e.g. ep-07-padillasaurus-leivaensis)'
+        required: true
+        type: string
+      video_url:
+        description: 'Optional override HTTPS MP4 URL'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  send-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Send video to Telegram for QA approval or disapproval
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+          VIDEO_URL: ${{ inputs.video_url }}
+          COLOMBIA_FOSIL_BLOG_BASE: https://jmtechquindio.github.io/colombia-fosil-web
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          node automation/scripts/send-video-approval-telegram.mjs --episode "$EPISODE_ID"

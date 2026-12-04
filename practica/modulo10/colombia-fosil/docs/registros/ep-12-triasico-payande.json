@@ -1,0 +1,57 @@
+{
+    "id":  "ep-12-triasico-payande",
+    "title":  "Amonitas y bivalvos marinos del Triásico (Payandé)",
+    "scientificName":  "Amonitas y bivalvos marinos del Triásico (Payandé)",
+    "editorialStatus":  "in_review",
+    "summary":  "Primeros registros marinos del Mesozoico en Colombia tras la fragmentación de Pangea, con bivalvos como Monotis y amonitas triásicos.",
+    "geologicalAge":  {
+                          "era":  "Mesozoico",
+                          "period":  "Triásico",
+                          "stage":  "Triásico Superior",
+                          "olderMa":  237,
+                          "youngerMa":  201.3
+                      },
+    "stratigraphy":  {
+                         "formation":  "Formación Payandé"
+                     },
+    "locality":  {
+                     "site":  "Payandé, Tolima",
+                     "country":  "Colombia",
+                     "precision":  "unknown"
+                 },
+    "claims":  [
+                   {
+                       "text":  "Primeros registros marinos del Mesozoico en Colombia tras la fragmentación de Pangea, con bivalvos como Monotis y amonitas triásicos.",
+                       "id":  "ep12-c-1",
+                       "claimType":  "historical_context",
+                       "sourceIds":  [
+                                         "ep12-src-1"
+                                     ],
+                       "status":  "partial"
+                   }
+               ],
+    "mediaEvidence":  [
+                          {
+                              "role":  "documentary_evidence",
+                              "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Ceratites_nodosus_MHNT.PAL.CEP.2001.105.jpg",
+                              "creditLine":  "Wikimedia Commons · Amonita ceratítido triásico (referencia comparativa)",
+                              "id":  "ep12-img-1",
+                              "mediaType":  "photograph",
+                              "rightsStatus":  "unknown",
+                              "accessedAt":  "2026-12-03"
+                          }
+                      ],
+    "sources":  [
+                    {
+                        "title":  "Calendario Editorial Geológico — Colombia Fósil (pendiente de cotejo con fuente primaria)",
+                        "year":  2026,
+                        "url":  "https://github.com/jmtechquindio/colombia-fosil",
+                        "id":  "ep12-src-1",
+                        "kind":  "educational",
+                        "accessedAt":  "2026-12-01"
+                    }
+                ],
+    "updatedAt":  "2026-12-01T20:35:51.224Z",
+    "recordType":  "article_topic",
+    "createdAt":  "2026-12-01T20:35:51.224Z"
+}

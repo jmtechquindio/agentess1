@@ -1,0 +1,69 @@
+name: Verify Knowledge Record (Telegram Human Approval)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: 'Knowledge record ID (e.g. ep-08-mosasaurios-cretacico-superior)'
+        required: true
+        type: string
+      reviewer:
+        description: 'Approver name'
+        required: false
+        default: 'Jorge (aprobado vía Telegram)'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Mark knowledge record as verified
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+          REVIEWER: ${{ inputs.reviewer }}
+        run: |
+          node automation/scripts/verify-knowledge-record.mjs
+
+      - name: Commit and push verified record
+        run: |
+          git config user.name "colombia-fosil-bot"
+          git config user.email "colombia-fosil-bot@users.noreply.github.com"
+          git add docs/registros/ docs/CALENDARIO_EDITORIAL_GEOLOGICO.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(records): mark ${{ inputs.episode_id }} as verified via Telegram approval"
+            git push origin main
+          fi
+
+      - name: Confirm verification in Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EPISODE_ID: ${{ inputs.episode_id }}
+        run: |
+          node -e "
+            const token = process.env.TELEGRAM_BOT_TOKEN;
+            const chat = process.env.TELEGRAM_CHAT_ID;
+            if (!token || !chat) process.exit(0);
+            fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({
+                chat_id: chat,
+                text: '✅ <b>Registro científico certificado:</b> <code>' + process.env.EPISODE_ID + '</code> pasó oficialmente a estado <code>verified</code> y quedó habilitado para guion y publicación.',
+                parse_mode: 'HTML'
+              })
+            }).catch(console.error);
+          "

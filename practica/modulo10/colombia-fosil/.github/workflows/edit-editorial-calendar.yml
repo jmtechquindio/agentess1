@@ -1,0 +1,124 @@
+name: Edit Editorial Calendar & Add Manual Topic
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Acción: update_episode, add_topic, shift_next_tuesday, shift_next_friday'
+        required: true
+        default: 'update_episode'
+        type: choice
+        options:
+          - update_episode
+          - add_topic
+          - shift_next_tuesday
+          - shift_next_friday
+      episode:
+        description: 'Número o ID del episodio (ej: 04 o ep-04-formacion-paja)'
+        required: false
+        default: ''
+        type: string
+      date:
+        description: 'Nueva fecha de entrega (ej: Vie 11 Dic 2026)'
+        required: false
+        default: ''
+        type: string
+      topic:
+        description: 'Tema o título del episodio'
+        required: false
+        default: ''
+        type: string
+      region:
+        description: 'Región y formación geológica'
+        required: false
+        default: ''
+        type: string
+      era:
+        description: 'Era o periodo geológico (opcional)'
+        required: false
+        default: ''
+        type: string
+      status:
+        description: 'Estado en calendario (ej: Listo para entrega ✅, Programado, En investigación, En pausa)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-calendar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Apply editorial calendar change
+        id: apply
+        env:
+          CALENDAR_ACTION: ${{ inputs.action }}
+          CALENDAR_EPISODE: ${{ inputs.episode }}
+          CALENDAR_DATE: ${{ inputs.date }}
+          CALENDAR_TOPIC: ${{ inputs.topic }}
+          CALENDAR_REGION: ${{ inputs.region }}
+          CALENDAR_ERA: ${{ inputs.era }}
+          CALENDAR_STATUS: ${{ inputs.status }}
+        run: |
+          RESULT=$(node automation/scripts/edit-editorial-calendar.mjs)
+          echo "$RESULT"
+          echo "result_json<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$RESULT" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push updated calendar
+        run: |
+          git config user.name "colombia-fosil-bot"
+          git config user.email "colombia-fosil-bot@users.noreply.github.com"
+          git add docs/CALENDARIO_EDITORIAL.md docs/CALENDARIO_EDITORIAL_GEOLOGICO.json docs/registros/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(calendar): ${{ inputs.action }} (${{ inputs.episode || inputs.topic }})"
+            git push origin main
+          fi
+
+      - name: Notify Telegram confirmation
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RESULT_JSON: ${{ steps.apply.outputs.result_json }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          node -e "
+            const token = process.env.TELEGRAM_BOT_TOKEN;
+            const chat = process.env.TELEGRAM_CHAT_ID;
+            if (!token || !chat) process.exit(0);
+            let text;
+            if (process.env.JOB_STATUS === 'success' && process.env.RESULT_JSON) {
+              const r = JSON.parse(process.env.RESULT_JSON);
+              text = [
+                '📅 <b>CALENDARIO ACTUALIZADO · Colombia Fósil</b>',
+                '',
+                '<b>Episodio:</b> <code>' + r.episodeNumber + '</code> (' + r.episodeId + ')',
+                '<b>Fecha:</b> ' + r.date,
+                '<b>Tema:</b> ' + r.topic,
+                '<b>Región / Formación:</b> ' + r.region,
+                '<b>Estado:</b> ' + r.status,
+                r.createdRecordPath ? '\n📝 <i>Registro base creado en estado <code>pending</code> para verificación científica.</i>' : ''
+              ].filter(Boolean).join('\n');
+            } else {
+              text = '⚠️ <b>No se pudo actualizar el calendario</b>. Revisa los parámetros enviados o el log en GitHub Actions.';
+            }
+            fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ chat_id: chat, text, parse_mode: 'HTML' })
+            }).catch(console.error);
+          "

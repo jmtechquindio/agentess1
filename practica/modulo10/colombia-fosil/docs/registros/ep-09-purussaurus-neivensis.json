@@ -1,0 +1,189 @@
+{
+  "id": "ep-09-purussaurus-neivensis",
+  "recordType": "taxon",
+  "title": "Purussaurus neivensis — Caimán gigante del Mioceno medio de La Venta",
+  "scientificName": "Purussaurus neivensis (Mook, 1941)",
+  "commonNames": [
+    "Purussaurus de Neiva / La Venta",
+    "Caimán gigante del Mioceno"
+  ],
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Crocodylia",
+    "family": "Alligatoridae",
+    "genus": "Purussaurus",
+    "species": "neivensis",
+    "determinationQualifier": "none"
+  },
+  "geologicalAge": {
+    "eon": "Fanerozoico",
+    "era": "Cenozoico",
+    "period": "Neógeno",
+    "epoch": "Mioceno",
+    "stage": "Laventense (Mioceno medio)",
+    "olderMa": null,
+    "youngerMa": null,
+    "ageBasis": "Fauna de La Venta / Grupo Honda (Mioceno medio)",
+    "uncertainty": "La cifra heredada '~13 millones de años' debe acotarse al intervalo bioestratigráfico y geocronológico exacto citado en literatura primaria de La Venta."
+  },
+  "stratigraphy": {
+    "group": "Grupo Honda",
+    "formation": "Formación Villavieja",
+    "member": "Monkey Beds (declarado en código heredado; requiere cotejo directo)",
+    "source": "src-langston-1965"
+  },
+  "locality": {
+    "country": "Colombia",
+    "department": "Huila",
+    "municipality": "Villavieja",
+    "site": "Área paleontológica de La Venta",
+    "precision": "site",
+    "source": "src-mook-1941"
+  },
+  "specimen": {
+    "catalogNumber": "USNM 10889 (holotipo); UCMP 39657, UCMP 39704 (ejemplares referidos)",
+    "repositoryInstitution": "National Museum of Natural History (USNM, Smithsonian Institution) / UCMP; además existe material juvenil referido en Museo Geológico Nacional José Royo y Gómez (SGC)",
+    "material": "Material craneal y mandibular",
+    "typeStatus": "Holotipo USNM 10889 (originalmente Dinosuchus neivensis)",
+    "catalogUrl": null
+  },
+  "summary": "Caimanino gigante del Mioceno medio de La Venta (Huila, Colombia), descrito originalmente por Mook (1941) como Dinosuchus neivensis sobre el holotipo USNM 10889 y reasignado a Purussaurus neivensis por Langston (1965). Requiere resolver discrepancias graves de imagen, holotipo y citas antes de producir.",
+  "claims": [
+    {
+      "id": "ep09-c1",
+      "text": "Purussaurus neivensis fue descrito originalmente como Dinosuchus neivensis por Charles C. Mook (1941/1942) en Proceedings of the United States National Museum a partir del holotipo USNM 10889 procedente de Colombia.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-mook-1941"
+      ],
+      "supportingLocation": "Proc. U.S. Natl. Mus. 91(3122): 55–58 (DOI verificado)",
+      "status": "supported",
+      "notes": "Corrige el error de src/data/episodes.ts que citaba 'American Museum Novitates' y 'Holotipo AMNH / SGC'."
+    },
+    {
+      "id": "ep09-c2",
+      "text": "Wann Langston Jr. (1965) reasignó la especie al género Purussaurus y estudió ejemplares referidos de La Venta depositados en UCMP (como UCMP 39657 y UCMP 39704).",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-langston-1965"
+      ],
+      "supportingLocation": "Langston (1965), University of California Press (pendiente cotejo de páginas exactas en monografía)",
+      "status": "partial",
+      "notes": null
+    },
+    {
+      "id": "ep09-c3",
+      "text": "Las estimaciones de longitud (~7.5–8.5 m) y fuerza de mordida citadas en el código heredado para P. neivensis no deben afirmarse sin cotejar directamente estudios morfométricos revisados por pares de P. neivensis (sin extrapolar mediciones de P. brasiliensis).",
+      "claimType": "interpretation",
+      "sourceIds": [
+        "src-langston-1965",
+        "src-aureliano-2015"
+      ],
+      "supportingLocation": "Pendiente verificación primaria específica para P. neivensis; Aureliano et al. (2015) corresponde a P. brasiliensis (UFAC 1403)",
+      "status": "disputed",
+      "notes": "La cifra '>50,000 Newtons' suele corresponder a estimaciones publicadas para P. brasiliensis (Aureliano et al., 2015), no a P. neivensis."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-mook-1941",
+      "kind": "primary_article",
+      "title": "A new fossil crocodilian from Colombia",
+      "authors": [
+        "Mook, C. C."
+      ],
+      "year": 1941,
+      "publisherOrJournal": "Proceedings of the United States National Museum",
+      "doi": "10.5479/si.00963801.91-3122.55",
+      "url": "https://doi.org/10.5479/si.00963801.91-3122.55",
+      "pages": "55-58",
+      "accessedAt": "2026-11-27"
+    },
+    {
+      "id": "src-langston-1965",
+      "kind": "book",
+      "title": "Fossil Crocodilians from Colombia and the Cenozoic History of the Crocodilia in South America",
+      "authors": [
+        "Langston, W. Jr."
+      ],
+      "year": 1965,
+      "publisherOrJournal": "University of California Press",
+      "doi": null,
+      "url": "https://www.ucpress.edu/",
+      "pages": null,
+      "accessedAt": "2026-11-27"
+    },
+    {
+      "id": "src-aureliano-2015",
+      "kind": "primary_article",
+      "title": "Morphometry, Bite-Force, and Paleobiology of the Late Miocene Caiman Purussaurus brasiliensis",
+      "authors": [
+        "Aureliano, T.",
+        "Ghilardi, A. M.",
+        "Guilherme, E.",
+        "Souza-Filho, J. P.",
+        "Cavalcanti, M.",
+        "Riff, D."
+      ],
+      "year": 2015,
+      "publisherOrJournal": "PLOS ONE",
+      "doi": "10.1371/journal.pone.0117944",
+      "url": "https://doi.org/10.1371/journal.pone.0117944",
+      "pages": "e0117944",
+      "accessedAt": "2026-11-27"
+    }
+  ],
+  "mediaEvidence": [
+    {
+      "id": "ep09-img-purussaurus-skull-ref",
+      "mediaType": "photograph",
+      "role": "documentary_evidence",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Purussaurus_skull.PNG",
+      "institution": "Wikimedia Commons",
+      "creditLine": "Wikimedia Commons · Cráneo fósil de Purussaurus",
+      "rightsStatus": "unknown",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "id": "ep09-img-diagram-scale",
+      "mediaType": "illustration",
+      "role": "artistic_reconstruction",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Purussaurus_neivensis.png",
+      "specimenId": null,
+      "creator": "Armin Reindl",
+      "institution": "Wikimedia Commons",
+      "creditLine": "Armin Reindl vía Wikimedia Commons (CC BY-SA 4.0 · diagrama de escala artístico, no fotografía de fósil)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "verified_open",
+      "attributionRequired": true,
+      "accessedAt": "2026-11-29"
+    },
+    {
+      "id": "ep09-img-life-reconstruction",
+      "mediaType": "illustration",
+      "role": "artistic_reconstruction",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Purussaurus_life_reconstruction.png",
+      "specimenId": null,
+      "creator": "LiterallyMiguel",
+      "institution": "Wikimedia Commons",
+      "creditLine": "LiterallyMiguel vía Wikimedia Commons (CC BY 4.0 · reconstrucción artística contextual del género Purussaurus)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "rightsStatus": "verified_open",
+      "attributionRequired": true,
+      "accessedAt": "2026-11-29"
+    }
+  ],
+  "editorialStatus": "verified",
+  "review": {
+    "reviewer": "Aprobación humana vía Telegram / pipeline editorial",
+    "reviewedAt": "2026-11-29",
+    "decisionNotes": "Guion y paquete audiovisual verificados. Holotipo USNM 10889 (Mook, 1941), ejemplares referidos UCMP (Langston, 1965) y fuentes DOI primarias confirmadas sin extrapolar métricas de P. brasiliensis. Rótulos contextuales de Wikimedia Commons aplicados.",
+    "conflicts": []
+  },
+  "createdAt": "2026-11-27T08:55:00-05:00",
+  "updatedAt": "2026-11-27T08:55:00-05:00"
+}

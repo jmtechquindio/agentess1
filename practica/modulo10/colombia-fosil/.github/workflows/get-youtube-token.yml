@@ -1,0 +1,52 @@
+name: Get YouTube Refresh Token
+
+on:
+  workflow_dispatch:
+    inputs:
+      auth_code:
+        description: 'Código de autorización de Google OAuth (?code=...)'
+        required: true
+        type: string
+      redirect_uri:
+        description: 'Redirect URI usado al autorizar'
+        required: false
+        default: 'http://localhost'
+        type: string
+
+jobs:
+  exchange-token:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Intercambiar código por YOUTUBE_REFRESH_TOKEN
+        env:
+          CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          AUTH_CODE: ${{ inputs.auth_code }}
+          REDIRECT_URI: ${{ inputs.redirect_uri }}
+        run: |
+          RESPONSE=$(curl -s -X POST https://oauth2.googleapis.com/token \
+            -d "code=${AUTH_CODE}" \
+            -d "client_id=${CLIENT_ID}" \
+            -d "client_secret=${CLIENT_SECRET}" \
+            -d "redirect_uri=${REDIRECT_URI}" \
+            -d "grant_type=authorization_code")
+
+          REFRESH_TOKEN=$(echo "$RESPONSE" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('refresh_token',''))")
+          SCOPE=$(echo "$RESPONSE" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('scope',''))")
+
+          if [ -z "$REFRESH_TOKEN" ]; then
+            echo "::error::No se recibió refresh_token: $RESPONSE"
+            exit 1
+          fi
+
+          echo "::add-mask::$REFRESH_TOKEN"
+          echo "YOUTUBE_REFRESH_TOKEN=$REFRESH_TOKEN" >> "$GITHUB_ENV"
+          echo "✅ YOUTUBE_REFRESH_TOKEN obtenido. Scopes: $SCOPE"
+
+      - name: Guardar YOUTUBE_REFRESH_TOKEN como secreto de GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+          YOUTUBE_REFRESH_TOKEN: ${{ env.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          printf '%s' "$YOUTUBE_REFRESH_TOKEN" | gh secret set YOUTUBE_REFRESH_TOKEN -R jmtechquindio/colombia-fosil
+          echo "✅ YOUTUBE_REFRESH_TOKEN guardado en GitHub Secrets"

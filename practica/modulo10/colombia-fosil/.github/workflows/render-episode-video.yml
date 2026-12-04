@@ -1,0 +1,78 @@
+name: Render Episode Video 9:16 & 16:9
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "Episode ID (e.g. ep-08-mosasaurios-cretacico-superior)"
+        required: true
+        type: string
+      send_telegram:
+        description: "Send rendered 9:16 MP4 to Telegram for video approval"
+        required: false
+        default: "true"
+        type: string
+      voice:
+        description: "Spanish TTS voice (default es-CO-GonzaloNeural)"
+        required: false
+        default: "es-CO-GonzaloNeural"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  render-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python for Edge TTS
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Ensure FFmpeg and edge-tts are installed
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          pip install --quiet edge-tts
+          ffmpeg -version | head -n 2
+
+      - name: Generate Spanish neural voiceover and SRT subtitles
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+          TTS_VOICE: ${{ inputs.voice }}
+        run: |
+          mkdir -p output
+          node automation/scripts/render-episode-video.mjs --episode "$EPISODE_ID" --print-narration output/narration.txt
+          edge-tts --voice "$TTS_VOICE" --file output/narration.txt --write-media output/narration.mp3 --write-subtitles output/narration.srt || true
+
+      - name: Render 9:16 & 16:9 MP4s and send 9:16 to Telegram
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+          SEND_TELEGRAM: ${{ inputs.send_telegram }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          AUDIO_ARG=""
+          SRT_ARG=""
+          if [ -s output/narration.mp3 ]; then AUDIO_ARG="--audio output/narration.mp3"; fi
+          if [ -s output/narration.srt ]; then SRT_ARG="--srt output/narration.srt"; fi
+          node automation/scripts/render-episode-video.mjs --episode "$EPISODE_ID" --out-dir output --formats 9:16,16:9 $AUDIO_ARG $SRT_ARG
+
+      - name: Upload rendered MP4 artifacts (9:16 & 16:9)
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.episode_id }}
+          path: |
+            output/${{ inputs.episode_id }}-9x16.mp4
+            output/${{ inputs.episode_id }}-16x9.mp4
+          retention-days: 14

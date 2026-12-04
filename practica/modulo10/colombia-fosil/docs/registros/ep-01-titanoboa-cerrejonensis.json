@@ -1,0 +1,212 @@
+{
+  "id": "ep-01-titanoboa-cerrejonensis",
+  "recordType": "taxon",
+  "title": "Titanoboa cerrejonensis — Fauna del Paleoceno de Cerrejón",
+  "scientificName": "Titanoboa cerrejonensis Head et al., 2009",
+  "commonNames": [
+    "Titanoboa",
+    "Serpiente gigante del Paleoceno de Cerrejón"
+  ],
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Boidae",
+    "genus": "Titanoboa",
+    "species": "cerrejonensis",
+    "determinationQualifier": "none"
+  },
+  "geologicalAge": {
+    "eon": "Fanerozoico",
+    "era": "Cenozoico",
+    "period": "Paleógeno",
+    "epoch": "Paleoceno",
+    "stage": null,
+    "olderMa": 60,
+    "youngerMa": 58,
+    "ageBasis": "Bioestratigrafía / datación del Paleoceno medio-tardío citada en Head et al. (2009) y Wing et al. (2009)",
+    "uncertainty": "Intervalo aproximado 58–60 Ma sujeto a cotejo directo del texto completo de Head et al. (2009)"
+  },
+  "stratigraphy": {
+    "group": null,
+    "formation": "Formación Cerrejón",
+    "member": "Miembro Medio (declarado en código heredado; requiere cotejo directo)",
+    "source": "src-head-2009"
+  },
+  "locality": {
+    "country": "Colombia",
+    "department": "La Guajira",
+    "municipality": null,
+    "site": "Mina del Cerrejón",
+    "precision": "site",
+    "source": "src-head-2009"
+  },
+  "specimen": {
+    "catalogNumber": "UF/IGM 1 (holotipo); UF/IGM 2 (paratipo ilustrado)",
+    "repositoryInstitution": "University of Florida (UF) / Servicio Geológico Colombiano (antes IGM) — Museo Geológico Nacional José Royo y Gómez",
+    "material": "Vértebras precloacales / troncales fósiles",
+    "typeStatus": "Holotipo UF/IGM 1; Paratipo UF/IGM 2",
+    "catalogUrl": null
+  },
+  "summary": "Serpiente boida gigante del Paleoceno descubierta en la Formación Cerrejón, La Guajira, Colombia. El holotipo UF/IGM 1 y el paratipo UF/IGM 2 sustentan una estimación alométrica de ~12.8 m (~13 m) de longitud y ~1,135 kg de masa corporal, usada para modelar paleotemperaturas ecuatoriales más cálidas (~30–34 °C).",
+  "claims": [
+    {
+      "id": "ep01-c1",
+      "text": "Titanoboa cerrejonensis fue descrita en 2009 a partir de restos fósiles hallados en la Formación Cerrejón, La Guajira, Colombia, en estratos del Paleoceno (~60–58 Ma).",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-head-2009"
+      ],
+      "supportingLocation": "Nature 457(7231), 715–717 (DOI verificado; pendiente cotejo de página exacta en PDF completo)",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep01-c2",
+      "text": "El holotipo corresponde al ejemplar UF/IGM 1 (vértebra precloacal/troncal), asociado conjuntamente a University of Florida (UF) y el entonces IGM (hoy Servicio Geológico Colombiano).",
+      "claimType": "observation",
+      "sourceIds": [
+        "src-head-2009"
+      ],
+      "supportingLocation": "Nature 457(7231), 715–717 (pendiente cotejo directo de tabla de mediciones en PDF completo)",
+      "status": "partial",
+      "notes": "La cifra heredada '~13 cm de diámetro' de episodes.ts no se afirma hasta verificarla en las tablas/figuras originales."
+    },
+    {
+      "id": "ep01-c3",
+      "text": "A partir de modelos alométricos vertebrales, los autores estimaron una longitud corporal de aproximadamente 12.8 m (~13 m) y una masa corporal aproximada de 1,135 kg.",
+      "claimType": "interpretation",
+      "sourceIds": [
+        "src-head-2009"
+      ],
+      "supportingLocation": "Nature 457(7231), 715–717 (estimación alométrica; pendiente verificación de intervalo de error exacto en PDF)",
+      "status": "partial",
+      "notes": "Presentar siempre como estimación científica basada en vértebras, no como esqueleto completo articulado."
+    },
+    {
+      "id": "ep01-c4",
+      "text": "Dado su metabolismo ectotermo, el tamaño de Titanoboa sirvió para inferir temperaturas medias anuales tropicales de ~30–34 °C en el Paleoceno neotropical.",
+      "claimType": "interpretation",
+      "sourceIds": [
+        "src-head-2009"
+      ],
+      "supportingLocation": "Nature 457(7231), 715–717 (modelo paleoclimático; pendiente cotejo de supuestos y debates posteriores)",
+      "status": "partial",
+      "notes": null
+    },
+    {
+      "id": "ep01-c5",
+      "text": "Los macrofósiles vegetales de la Formación Cerrejón documentan uno de los registros más tempranos de selva lluviosa neotropical moderna en el Paleoceno tardío.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-wing-2009"
+      ],
+      "supportingLocation": "PNAS 106(44), 18627–18632 (DOI verificado; pendiente cotejo de páginas exactas)",
+      "status": "supported",
+      "notes": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-head-2009",
+      "kind": "primary_article",
+      "title": "Giant boid snake from the Palaeocene neotropics reveals hotter past equatorial temperatures",
+      "authors": [
+        "Head, J. J.",
+        "Bloch, J. I.",
+        "Hastings, A. K.",
+        "Bourque, J. R.",
+        "Cadena, E. A.",
+        "Herrera, F. A.",
+        "Polly, P. D.",
+        "Jaramillo, C. A."
+      ],
+      "year": 2009,
+      "publisherOrJournal": "Nature",
+      "doi": "10.1038/nature07671",
+      "url": "https://doi.org/10.1038/nature07671",
+      "pages": "715-717",
+      "accessedAt": "2026-11-27"
+    },
+    {
+      "id": "src-wing-2009",
+      "kind": "primary_article",
+      "title": "Late Paleocene fossils from the Cerrejón Formation, Colombia, are the earliest record of Neotropical rainforest",
+      "authors": [
+        "Wing, S. L.",
+        "Herrera, F.",
+        "Jaramillo, C.",
+        "Gómez-Navarro, C.",
+        "Wilf, P.",
+        "Labandeira, C. C."
+      ],
+      "year": 2009,
+      "publisherOrJournal": "Proceedings of the National Academy of Sciences (PNAS)",
+      "doi": "10.1073/pnas.0905130106",
+      "url": "https://doi.org/10.1073/pnas.0905130106",
+      "pages": "18627-18632",
+      "accessedAt": "2026-11-27"
+    }
+  ],
+  "mediaEvidence": [
+    {
+      "id": "ep01-img-paratype-scale",
+      "mediaType": "photograph",
+      "role": "documentary_evidence",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titanoboa_paratype_precloacal_vertebra_UF-IGM_2_edited_with_scale_bar.jpg",
+      "specimenId": "UF/IGM 2",
+      "creator": "Gretarsson (derivado de Anfecaro)",
+      "institution": "Museo Geológico Nacional José Royo y Gómez (SGC)",
+      "creditLine": "Anfecaro / Gretarsson vía Wikimedia Commons (UF/IGM 2, barra de escala según Head et al., 2009)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "rightsStatus": "verified_open",
+      "attributionRequired": true,
+      "accessedAt": "2026-11-27"
+    },
+    {
+      "id": "ep01-img-paratype-museum",
+      "mediaType": "photograph",
+      "role": "documentary_evidence",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titanoboa_paratype_precloacal_vertebra_UF-IGM_2.jpg",
+      "specimenId": "UF/IGM 2",
+      "creator": "Anfecaro",
+      "institution": "Museo Geológico Nacional José Royo y Gómez (SGC)",
+      "creditLine": "Anfecaro vía Wikimedia Commons",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "rightsStatus": "verified_open",
+      "attributionRequired": false,
+      "accessedAt": "2026-11-27"
+    },
+    {
+      "id": "ep01-img-casts-comparison",
+      "mediaType": "photograph",
+      "role": "educational",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titanoboa_vertebra_2.jpg",
+      "specimenId": "Molde comparativo exhibido en Museo Geológico Nacional José Royo y Gómez",
+      "creator": "Rextron",
+      "institution": "Museo Geológico Nacional José Royo y Gómez (SGC)",
+      "creditLine": "Rextron vía Wikimedia Commons (moldes comparativos de museo)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "rightsStatus": "verified_open",
+      "attributionRequired": true,
+      "accessedAt": "2026-11-27"
+    }
+  ],
+  "editorialStatus": "verified",
+  "review": {
+    "reviewer": "Usuario / Dirección editorial Colombia Fósil",
+    "reviewedAt": "2026-11-27",
+    "decisionNotes": "Aprobado por el usuario el 2026-11-27 tras corregir la URL rota HTTP 404 heredada de src/data/episodes.ts y reemplazarla por tres fotografías verificadas en Wikimedia Commons (UF/IGM 2 y moldes comparativos del Museo Geológico Nacional), excluyendo la cita no corroborada de 2012 y el dato no verificado de '~13 cm de diámetro'.",
+    "conflicts": [
+      "La URL heredada Titanoboa_vertebra_and_anaconda_vertebra_Smithsonian.jpg devolvió HTTP 404 y declaraba sin respaldo 'Dominio Público / Archivo STRI'.",
+      "La cita heredada 'Bloch, J. I., et al. (2012). Discovery of the largest snake on Earth in the Paleocene of Cerrejón, Colombia. Smithsonian Contributions to Paleobiology' no se corroboró como publicación existente y fue excluida.",
+      "El dato heredado '~13 cm de diámetro' para UF/IGM 1 quedó excluido de afirmaciones activas hasta verificarse en el artículo original."
+    ]
+  },
+  "createdAt": "2026-11-27T08:55:00-05:00",
+  "updatedAt": "2026-11-27T08:55:00-05:00"
+}

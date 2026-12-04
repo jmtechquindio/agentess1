@@ -1,0 +1,52 @@
+name: Weekly Fossil Bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      era:
+        description: 'Era o periodo geológico (ej: Paleozoico, Cretácico, Cenozoico)'
+        required: false
+        default: ''
+
+jobs:
+  post-fossil-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Generate fossil preview
+        id: preview
+        env:
+          ERA: ${{ github.event.inputs.era }}
+        run: |
+          node scripts/weekly_fossil_preview.cjs > preview.md
+          echo "===== PREVIEW ====="
+          cat preview.md
+
+      - name: Send to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MESSAGE=$(cat preview.md)
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d chat_id="${TELEGRAM_CHAT_ID}" \
+            -d parse_mode="HTML" \
+            --data-urlencode "text=${MESSAGE}" \
+            | python3 -c "import sys,json; r=json.load(sys.stdin); print('OK' if r.get('ok') else f'ERROR: {r}')"
+
+      - name: Upload preview artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly_fossil_preview
+          path: preview.md

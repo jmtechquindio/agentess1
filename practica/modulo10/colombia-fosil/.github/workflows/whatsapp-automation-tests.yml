@@ -1,0 +1,30 @@
+name: Approval automation tests (Telegram & WhatsApp)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'automation/**'
+      - '.github/workflows/**'
+  push:
+    branches: [main]
+    paths:
+      - 'automation/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-automation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Node automation test suite
+        run: node --test automation/tests/*.test.mjs

@@ -1,0 +1,57 @@
+{
+    "id":  "ep-13-jurasico-colombia",
+    "title":  "Flora fósil y huellas del Jurásico en Colombia",
+    "scientificName":  "Flora fósil y huellas del Jurásico en Colombia",
+    "editorialStatus":  "in_review",
+    "summary":  "Registros continentales y volcánico-sedimentarios del Jurásico colombiano, con plantas fósiles, bivalvos de agua dulce y huellas de dinosaurios.",
+    "geologicalAge":  {
+                          "era":  "Mesozoico",
+                          "period":  "Jurásico",
+                          "stage":  "Jurásico Inferior-Superior",
+                          "olderMa":  201.3,
+                          "youngerMa":  145
+                      },
+    "stratigraphy":  {
+                         "formation":  "Formación Saldaña / La Quinta / Girón"
+                     },
+    "locality":  {
+                     "site":  "Tolima, Santander y Serranía del Perijá",
+                     "country":  "Colombia",
+                     "precision":  "unknown"
+                 },
+    "claims":  [
+                   {
+                       "text":  "Registros continentales y volcánico-sedimentarios del Jurásico colombiano, con plantas fósiles, bivalvos de agua dulce y huellas de dinosaurios.",
+                       "id":  "ep13-c-1",
+                       "claimType":  "historical_context",
+                       "sourceIds":  [
+                                         "ep13-src-1"
+                                     ],
+                       "status":  "partial"
+                   }
+               ],
+    "mediaEvidence":  [
+                          {
+                              "role":  "documentary_evidence",
+                              "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Araucaria_mirabilis_(fossil_cone)_(Jurassic;_Argentina)_(49021443726).jpg",
+                              "creditLine":  "Wikimedia Commons · Cono fósil jurásico (referencia comparativa)",
+                              "id":  "ep13-img-1",
+                              "mediaType":  "photograph",
+                              "rightsStatus":  "unknown",
+                              "accessedAt":  "2026-12-03"
+                          }
+                      ],
+    "sources":  [
+                    {
+                        "title":  "Calendario Editorial Geológico — Colombia Fósil (pendiente de cotejo con fuente primaria)",
+                        "year":  2026,
+                        "url":  "https://github.com/jmtechquindio/colombia-fosil",
+                        "id":  "ep13-src-1",
+                        "kind":  "educational",
+                        "accessedAt":  "2026-12-01"
+                    }
+                ],
+    "updatedAt":  "2026-12-01T20:35:51.225Z",
+    "recordType":  "article_topic",
+    "createdAt":  "2026-12-01T20:35:51.225Z"
+}

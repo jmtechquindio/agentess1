@@ -1,0 +1,66 @@
+{
+    "id":  "ep-15-pleistoceno-megafauna",
+    "title":  "Megafauna del Pleistoceno — Mastodontes y perezosos gigantes",
+    "scientificName":  "Megafauna del Pleistoceno",
+    "editorialStatus":  "in_review",
+    "summary":  "Los últimos gigantes de la Edad de Hielo en Colombia: mastodontes (Notiomastodon), perezosos gigantes (Eremotherium) y gliptodontes.",
+    "geologicalAge":  {
+                          "era":  "Cenozoico",
+                          "period":  "Pleistoceno (Cuaternario)",
+                          "stage":  "Pleistoceno Tardío",
+                          "olderMa":  0.129,
+                          "youngerMa":  0.0117
+                      },
+    "stratigraphy":  {
+                         "formation":  "Formación Sabana / Depósitos cuaternarios"
+                     },
+    "locality":  {
+                     "site":  "Sabana de Bogotá, Pubenza (Cundinamarca) y Villa de Leyva",
+                     "country":  "Colombia",
+                     "precision":  "unknown"
+                 },
+    "claims":  [
+                   {
+                       "text":  "Los últimos gigantes de la Edad de Hielo en Colombia: mastodontes (Notiomastodon), perezosos gigantes (Eremotherium) y gliptodontes.",
+                       "id":  "ep15-c-1",
+                       "claimType":  "historical_context",
+                       "sourceIds":  [
+                                         "ep15-src-1"
+                                     ],
+                       "status":  "partial"
+                   }
+               ],
+    "mediaEvidence":  [
+                          {
+                              "role":  "documentary_evidence",
+                              "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Eremotherium_laurillardi_fossil,_Tellus_Science_Museum_2.jpg",
+                              "creditLine":  "Wikimedia Commons · Esqueleto fósil de Eremotherium laurillardi",
+                              "id":  "ep15-img-1",
+                              "mediaType":  "photograph",
+                              "rightsStatus":  "unknown",
+                              "accessedAt":  "2026-12-03"
+                          },
+                          {
+                              "role":  "artistic_reconstruction",
+                              "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Cuvieronius_hyodon.JPG",
+                              "creditLine":  "Wikimedia Commons · Reconstrucción museográfica de gonfoterio (Cuvieronius)",
+                              "id":  "ep15-img-2",
+                              "mediaType":  "illustration",
+                              "rightsStatus":  "unknown",
+                              "accessedAt":  "2026-12-03"
+                          }
+                      ],
+    "sources":  [
+                    {
+                        "title":  "Calendario Editorial Geológico — Colombia Fósil (pendiente de cotejo con fuente primaria)",
+                        "year":  2026,
+                        "url":  "https://github.com/jmtechquindio/colombia-fosil",
+                        "id":  "ep15-src-1",
+                        "kind":  "educational",
+                        "accessedAt":  "2026-12-01"
+                    }
+                ],
+    "updatedAt":  "2026-12-01T20:35:51.226Z",
+    "recordType":  "article_topic",
+    "createdAt":  "2026-12-01T20:35:51.226Z"
+}

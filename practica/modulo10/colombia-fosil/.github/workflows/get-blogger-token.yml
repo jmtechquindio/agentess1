@@ -1,0 +1,50 @@
+name: Get Blogger Refresh Token
+
+on:
+  workflow_dispatch:
+    inputs:
+      auth_code:
+        description: "Código de autorización de Google OAuth (el que aparece en la URL después de autorizar)"
+        required: true
+        type: string
+
+jobs:
+  exchange-token:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Intercambiar código por refresh token
+        env:
+          CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          AUTH_CODE: ${{ inputs.auth_code }}
+        run: |
+          echo "Intercambiando código por tokens..."
+          RESPONSE=$(curl -s -X POST https://oauth2.googleapis.com/token \
+            -d "code=${AUTH_CODE}" \
+            -d "client_id=${CLIENT_ID}" \
+            -d "client_secret=${CLIENT_SECRET}" \
+            -d "redirect_uri=http%3A%2F%2Flocalhost" \
+            -d "grant_type=authorization_code")
+          
+          echo "Respuesta recibida."
+          
+          REFRESH_TOKEN=$(echo "$RESPONSE" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('refresh_token','ERROR: no refresh_token en respuesta - '+str(d)))")
+          
+          echo "REFRESH_TOKEN obtenido (primeros 20 chars): ${REFRESH_TOKEN:0:20}..."
+          
+          if [[ "$REFRESH_TOKEN" == ERROR* ]]; then
+            echo "::error::Fallo al obtener refresh token: $REFRESH_TOKEN"
+            exit 1
+          fi
+          
+          echo "BLOGGER_REFRESH_TOKEN=$REFRESH_TOKEN" >> $GITHUB_ENV
+          echo "::add-mask::$REFRESH_TOKEN"
+          echo "✅ Token obtenido exitosamente"
+
+      - name: Guardar BLOGGER_REFRESH_TOKEN como secreto de GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+          BLOGGER_REFRESH_TOKEN: ${{ env.BLOGGER_REFRESH_TOKEN }}
+        run: |
+          echo "$BLOGGER_REFRESH_TOKEN" | gh secret set BLOGGER_REFRESH_TOKEN -R jmtechquindio/colombia-fosil
+          echo "✅ BLOGGER_REFRESH_TOKEN guardado como secreto de GitHub"

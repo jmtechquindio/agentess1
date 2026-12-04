@@ -1,0 +1,15 @@
+name = "colombia-fosil-telegram-webhook"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+GITHUB_REPO = "jmtechquindio/colombia-fosil"
+GITHUB_WORKFLOW = "multichannel-publish.yml"
+TELEGRAM_CHAT_ID = "5408914897"
+
+# Set secrets with `npx wrangler secret put <KEY>`:
+# - TELEGRAM_BOT_TOKEN
+# - GH_DISPATCH_TOKEN
+# - TELEGRAM_SECRET_TOKEN (optional)
+# - GEMINI_API_KEY (optional, enables natural-language grounded Q&A)

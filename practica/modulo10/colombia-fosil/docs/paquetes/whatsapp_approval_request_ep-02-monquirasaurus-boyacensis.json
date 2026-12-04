@@ -1,0 +1,37 @@
+﻿{
+    "messaging_product":  "whatsapp",
+    "recipient_type":  "individual",
+    "to":  "573226250965",
+    "type":  "interactive",
+    "interactive":  {
+                        "type":  "button",
+                        "header":  {
+                                       "type":  "text",
+                                       "text":  "Revisión previa: ep-02-monquirasaurus-boyacensis"
+                                   },
+                        "body":  {
+                                     "text":  "*Colombia Fósil · Aprobación EP*\r\nRegistro: ep-02-monquirasaurus-boyacensis (Monquirasaurus boyacensis (Hampe, 1992) Noè \u0026 Gómez-Pérez, 2021)\r\nVertical 9:16: pendiente\r\nHorizontal 16:9: pendiente\r\nBlog SEO: https://jmtechquindio.github.io/colombia-fosil-web/blog/monquirasaurus-boyacensis-villa-de-leyva\nFuentes: https://doi.org/10.1016/j.cretres.2021.104885 | https://www.senckenberg.de/de/wissenschaft/publikationen/courier-forschungsinstitut-senckenberg/\r\nAviso: Escena generativa rotulada como reconstrucción artística.\r\n\r\n¿Autorizas publicar este episodio en Web, Facebook, Instagram, YouTube Shorts y TikTok?"
+                                 },
+                        "footer":  {
+                                       "text":  "Colombia Fósil · Control científico antes de publicar"
+                                   },
+                        "action":  {
+                                       "buttons":  [
+                                                       {
+                                                           "type":  "reply",
+                                                           "reply":  {
+                                                                         "id":  "APPROVE::ep-02-monquirasaurus-boyacensis",
+                                                                         "title":  "Aprobar y publicar"
+                                                                     }
+                                                       },
+                                                       {
+                                                           "type":  "reply",
+                                                           "reply":  {
+                                                                         "id":  "REJECT::ep-02-monquirasaurus-boyacensis",
+                                                                         "title":  "Rechazar"
+                                                                     }
+                                                       }
+                                                   ]
+                                   }
+                    }
+}

@@ -1,0 +1,58 @@
+name: Scheduled Telegram Editorial Delivery
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: 'Episode ID to send (optional; if empty, resolves from CALENDARIO_EDITORIAL.md)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch_approval:
+    name: Send Telegram Approval Request
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Dispatch approval request to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EPISODE_ID: ${{ inputs.episode_id }}
+          COLOMBIA_FOSIL_BLOG_BASE: https://jmtechquindio.github.io/colombia-fosil-web
+        run: |
+          node automation/scripts/send-scheduled-telegram-approval.mjs
+
+      - name: Notify Telegram on Dispatch Failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          node -e "
+            const token = process.env.TELEGRAM_BOT_TOKEN;
+            const chat = process.env.TELEGRAM_CHAT_ID;
+            const runId = process.env.RUN_ID;
+            if (!token || !chat) process.exit(0);
+            const text = '⚠️ <b>ALERTA · Incidencia en despacho editorial programado</b>\n\n' +
+              'El flujo automático de las 9:00 AM no pudo emitir la ficha editorial a Telegram.\n\n' +
+              '• <b>Ejecución:</b> <a href=\"https://github.com/jmtechquindio/colombia-fosil/actions/runs/' + runId + '\">#' + runId + '</a>\n\n' +
+              'Se requiere revisión de conectividad o tokens.';
+            fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ chat_id: chat, text, parse_mode: 'HTML', disable_web_page_preview: true })
+            }).then(() => console.log('Dispatch failure notification sent')).catch(console.error);
+          "

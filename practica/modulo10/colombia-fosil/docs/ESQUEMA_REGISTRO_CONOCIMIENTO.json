@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://colombiafosil.org/schemas/content-record.schema.json",
+  "title": "Registro de conocimiento Colombia Fósil",
+  "type": "object",
+  "required": ["id", "recordType", "title", "editorialStatus", "claims", "sources", "createdAt", "updatedAt"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,79}$" },
+    "recordType": { "enum": ["taxon", "specimen", "locality", "geological_unit", "collection", "concept", "article_topic"] },
+    "title": { "type": "string", "minLength": 3 },
+    "scientificName": { "type": ["string", "null"] },
+    "commonNames": { "type": "array", "items": { "type": "string" } },
+    "taxonomy": {
+      "type": ["object", "null"],
+      "properties": {
+        "kingdom": { "type": ["string", "null"] },
+        "phylum": { "type": ["string", "null"] },
+        "class": { "type": ["string", "null"] },
+        "order": { "type": ["string", "null"] },
+        "family": { "type": ["string", "null"] },
+        "genus": { "type": ["string", "null"] },
+        "species": { "type": ["string", "null"] },
+        "determinationQualifier": { "enum": ["none", "cf.", "aff.", "indet.", "sp.", "spp."] }
+      },
+      "additionalProperties": false
+    },
+    "geologicalAge": {
+      "type": ["object", "null"],
+      "properties": {
+        "eon": { "type": ["string", "null"] },
+        "era": { "type": ["string", "null"] },
+        "period": { "type": ["string", "null"] },
+        "epoch": { "type": ["string", "null"] },
+        "stage": { "type": ["string", "null"] },
+        "olderMa": { "type": ["number", "null"], "minimum": 0 },
+        "youngerMa": { "type": ["number", "null"], "minimum": 0 },
+        "ageBasis": { "type": ["string", "null"] },
+        "uncertainty": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "stratigraphy": {
+      "type": ["object", "null"],
+      "properties": {
+        "group": { "type": ["string", "null"] },
+        "formation": { "type": ["string", "null"] },
+        "member": { "type": ["string", "null"] },
+        "source": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "locality": {
+      "type": ["object", "null"],
+      "properties": {
+        "country": { "type": ["string", "null"] },
+        "department": { "type": ["string", "null"] },
+        "municipality": { "type": ["string", "null"] },
+        "site": { "type": ["string", "null"] },
+        "precision": { "enum": ["country", "department", "municipality", "site", "restricted", "unknown"] },
+        "source": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "specimen": {
+      "type": ["object", "null"],
+      "properties": {
+        "catalogNumber": { "type": ["string", "null"] },
+        "repositoryInstitution": { "type": ["string", "null"] },
+        "material": { "type": ["string", "null"] },
+        "typeStatus": { "type": ["string", "null"] },
+        "catalogUrl": { "type": ["string", "null"], "format": "uri" }
+      },
+      "additionalProperties": false
+    },
+    "summary": { "type": ["string", "null"] },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "claimType", "sourceIds", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string", "minLength": 5 },
+          "claimType": { "enum": ["observation", "published_result", "interpretation", "hypothesis", "historical_context"] },
+          "sourceIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "supportingLocation": { "type": ["string", "null"], "description": "Página, figura, tabla, sección o párrafo." },
+          "status": { "enum": ["supported", "partial", "disputed", "unsupported"] },
+          "notes": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "title", "url", "accessedAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["primary_article", "review_article", "institutional_catalog", "official_report", "thesis", "book", "news", "educational"] },
+          "title": { "type": "string" },
+          "authors": { "type": "array", "items": { "type": "string" } },
+          "year": { "type": ["integer", "null"], "minimum": 1500 },
+          "publisherOrJournal": { "type": ["string", "null"] },
+          "doi": { "type": ["string", "null"] },
+          "url": { "type": "string", "format": "uri" },
+          "pages": { "type": ["string", "null"] },
+          "accessedAt": { "type": "string", "format": "date" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "mediaEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "mediaType", "role", "sourceUrl", "rightsStatus"],
+        "properties": {
+          "id": { "type": "string" },
+          "mediaType": { "enum": ["photograph", "illustration", "map", "diagram", "video", "audio", "reconstruction"] },
+          "role": { "enum": ["documentary_evidence", "contextual", "educational", "artistic_reconstruction"] },
+          "sourceUrl": { "type": "string", "format": "uri" },
+          "specimenId": { "type": ["string", "null"] },
+          "creator": { "type": ["string", "null"] },
+          "institution": { "type": ["string", "null"] },
+          "creditLine": { "type": ["string", "null"] },
+          "license": { "type": ["string", "null"] },
+          "licenseUrl": { "type": ["string", "null"], "format": "uri" },
+          "rightsStatus": { "enum": ["verified_open", "permission_granted", "restricted", "unknown", "not_applicable"] },
+          "attributionRequired": { "type": "boolean" },
+          "accessedAt": { "type": ["string", "null"], "format": "date" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "editorialStatus": { "enum": ["pending", "in_review", "verified", "not_publishable"] },
+    "review": {
+      "type": ["object", "null"],
+      "properties": {
+        "reviewer": { "type": ["string", "null"] },
+        "reviewedAt": { "type": ["string", "null"], "format": "date" },
+        "decisionNotes": { "type": ["string", "null"] },
+        "conflicts": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

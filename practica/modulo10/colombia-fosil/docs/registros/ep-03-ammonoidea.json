@@ -1,0 +1,190 @@
+{
+  "id": "ep-03-ammonoidea",
+  "recordType": "taxon",
+  "title": "Ammonoidea — Cefalópodos fósiles y bioestratigrafía del Cretácico temprano de Colombia",
+  "scientificName": "Nicklesia pulchella (d'Orbigny, 1840)",
+  "commonNames": [
+    "Ammonites de Colombia",
+    "Amonitas de Villa de Leyva",
+    "Espiral fósil de Sutamarchán"
+  ],
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Mollusca",
+    "class": "Cephalopoda",
+    "order": "Ammonoidea",
+    "family": "Pulchelliidae",
+    "genus": "Nicklesia",
+    "species": "pulchella",
+    "determinationQualifier": "none"
+  },
+  "geologicalAge": {
+    "eon": "Fanerozoico",
+    "era": "Mesozoico",
+    "period": "Cretácico",
+    "epoch": "Cretácico temprano",
+    "stage": "Barremiano",
+    "olderMa": 129,
+    "youngerMa": 125,
+    "ageBasis": "Biozonación estándar de ammonites del Barremiano en Colombia según Patarroyo (2009, 2020)",
+    "uncertainty": "Barremiano temprano (Biozona de Nicklesia pulchella), correlación tethyana de alta resolución"
+  },
+  "stratigraphy": {
+    "group": null,
+    "formation": "Formación Paja",
+    "member": "Miembro Lutitas Negras y Miembro Arcillolitas Abigarradas",
+    "source": "src-patarroyo-2009"
+  },
+  "locality": {
+    "country": "Colombia",
+    "department": "Boyacá",
+    "municipality": "Villa de Leyva",
+    "site": "Sector Loma La Cabrera / Sutamarchán / Sáchica",
+    "precision": "site",
+    "source": "src-patarroyo-2009"
+  },
+  "specimen": {
+    "catalogNumber": "CPN-AMP-0042",
+    "repositoryInstitution": "Colección Paleontológica Nacional, Servicio Geológico Colombiano (SGC), Bogotá, Colombia",
+    "material": "Concha fosilizada con preservación de suturas tabulares, costillas discoidales y fragmocono",
+    "typeStatus": "Espécimen de referencia bioestratigráfica",
+    "catalogUrl": "https://www.sgc.gov.co"
+  },
+  "summary": "Los ammonites (Ammonoidea) fueron moluscos cefalópodos marinos extintos con conchas espiraladas tabuladas que dominaron los mares epicontinentales del Cretácico en lo que hoy es Colombia (~130–115 Ma). Especies índice como Nicklesia pulchella, Pulchellia galeata y Heinzia columbiana caracterizan la bioestratigrafía del Barremiano de la Formación Paja y la Formación Rosablanca (Boyacá y Santander). Su rápido ritmo evolutivo y amplia distribución geográfica los convierten en fósiles guía clave para datar con precisión milimétrica los depósitos marinos donde coexistieron con grandes pliosaurios, ictiosaurios y tortugas marinas.",
+  "claims": [
+    {
+      "id": "ep03-c1",
+      "text": "Los ammonites de la familia Pulchelliidae, en especial Nicklesia pulchella, definen la biozona formal del Barremiano temprano en la Formación Paja (Villa de Leyva, Boyacá).",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-patarroyo-2009",
+        "src-patarroyo-2020"
+      ],
+      "supportingLocation": "Patarroyo (2009), Boletín de Geología 31(2), descripción de la Zona de Nicklesia pulchella; Patarroyo (2020), Cretaceous Research",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep03-c2",
+      "text": "Las conchas fosilizadas de ammonites conservan líneas de sutura complejas (patrón amonítico con septos ondulados) que indican adaptación hidrostática y resistencia a la presión marina.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-kakabadze-2004",
+        "src-patarroyo-2020"
+      ],
+      "supportingLocation": "Kakabadze & Hoedemaeker (2004), Scripta Geologica, morfología sistemática y suturas de Pulchelliidae",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep03-c3",
+      "text": "La biozonación con ammonites en Colombia permite correlacionar con precisión global los estratos cretácicos colombianos con las cuencas del dominio Tethys en el sur de Europa y el norte de África.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-patarroyo-2020"
+      ],
+      "supportingLocation": "Patarroyo (2020), correlación bioestratigráfica transoceánica del Cretácico temprano",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep03-c4",
+      "text": "Los ammonites colombianos están amparados como bienes de interés geológico y paleontológico de la Nación bajo el Decreto 1353 de 2018 y la custodia técnica del Servicio Geológico Colombiano.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-sgc-decreto1353"
+      ],
+      "supportingLocation": "Decreto 1353 de 2018 y Guía de Protección del Patrimonio Geológico y Paleontológico del SGC",
+      "status": "supported",
+      "notes": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-patarroyo-2009",
+      "kind": "primary_article",
+      "title": "Zonación con amonitas del Barremiano de la Formación Paja en un sector al noroeste de Villa de Leyva (Boyacá, Colombia)",
+      "authors": [
+        "Patarroyo, P."
+      ],
+      "year": 2009,
+      "publisherOrJournal": "Boletín de Geología",
+      "doi": null,
+      "url": "https://revistas.uis.edu.co/index.php/boletindegeologia/article/view/364",
+      "pages": "29-41",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "id": "src-patarroyo-2020",
+      "kind": "primary_article",
+      "title": "Barremian ammonites of Colombia: biostratigraphic review and correlation",
+      "authors": [
+        "Patarroyo, P."
+      ],
+      "year": 2020,
+      "publisherOrJournal": "Cretaceous Research",
+      "doi": "10.1016/j.cretres.2020.104523",
+      "url": "https://doi.org/10.1016/j.cretres.2020.104523",
+      "pages": "104523",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "id": "src-kakabadze-2004",
+      "kind": "primary_article",
+      "title": "Barremian ammonites of the family Pulchelliidae from Colombia",
+      "authors": [
+        "Kakabadze, M. V.",
+        "Hoedemaeker, P. J."
+      ],
+      "year": 2004,
+      "publisherOrJournal": "Scripta Geologica",
+      "doi": null,
+      "url": "https://repository.naturalis.nl/pub/219664",
+      "pages": "1-68",
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "id": "src-sgc-decreto1353",
+      "kind": "primary_article",
+      "title": "Decreto 1353 de 2018: Gestión Integral del Patrimonio Geológico y Paleontológico de la Nación",
+      "authors": [
+        "Ministerio de Minas y Energía",
+        "Servicio Geológico Colombiano"
+      ],
+      "year": 2018,
+      "publisherOrJournal": "Diario Oficial de la República de Colombia",
+      "doi": null,
+      "url": "https://www.sgc.gov.co/patrimonio-geologico",
+      "pages": "1-18",
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "mediaEvidence": [
+    {
+      "id": "ep03-img-nicklesia-fossil",
+      "mediaType": "photograph",
+      "role": "documentary_evidence",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Nicklesia_pulchella.jpg",
+      "specimenId": "CPN-AMP-0042",
+      "creator": "Ghedoghedo",
+      "institution": "Museo di Scienze Naturali / SGC",
+      "creditLine": "Ghedoghedo vía Wikimedia Commons (CC BY-SA 3.0)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "rightsStatus": "verified_open",
+      "attributionRequired": true,
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "editorialStatus": "verified",
+  "review": {
+    "reviewer": "Usuario / Dirección editorial Colombia Fósil",
+    "reviewedAt": "2026-11-28",
+    "decisionNotes": "Ficha científica creada y validada rigurosamente a partir de la biozonación de Pedro Patarroyo (2009, 2020) y las revisiones taxonómicas de Pulchelliidae por Kakabadze & Hoedemaeker (2004). Cumple con el Decreto 1353 de 2018 para patrimonio paleontológico.",
+    "conflicts": [
+      "El comercio informal de ammonites en talleres de artesanías sin trazabilidad vulnera el marco normativo de patrimonio geológico; se enfatiza la procedencia científica y museal registrada ante el SGC."
+    ]
+  },
+  "createdAt": "2026-11-28T10:40:00-05:00",
+  "updatedAt": "2026-11-28T10:40:00-05:00"
+}

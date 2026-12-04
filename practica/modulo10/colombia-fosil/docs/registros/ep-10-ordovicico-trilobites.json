@@ -1,0 +1,66 @@
+{
+    "id":  "ep-10-ordovicico-trilobites",
+    "title":  "Trilobites y graptolitos del Ordovícico colombiano",
+    "scientificName":  "Trilobites y graptolitos del Ordovícico colombiano",
+    "editorialStatus":  "in_review",
+    "summary":  "Algunos de los fósiles animales más antiguos de Colombia: trilobites y graptolitos marinos que habitaron el margen occidental de Gondwana.",
+    "geologicalAge":  {
+                          "era":  "Paleozoico",
+                          "period":  "Ordovícico",
+                          "stage":  "Ordovícico Inferior-Medio",
+                          "olderMa":  485.4,
+                          "youngerMa":  458.4
+                      },
+    "stratigraphy":  {
+                         "formation":  "Formación Guejar / Quetame"
+                     },
+    "locality":  {
+                     "site":  "Serranía de la Macarena y Cordillera Oriental",
+                     "country":  "Colombia",
+                     "precision":  "unknown"
+                 },
+    "claims":  [
+                   {
+                       "text":  "Algunos de los fósiles animales más antiguos de Colombia: trilobites y graptolitos marinos que habitaron el margen occidental de Gondwana.",
+                       "id":  "ep10-c-1",
+                       "claimType":  "historical_context",
+                       "sourceIds":  [
+                                         "ep10-src-1"
+                                     ],
+                       "status":  "partial"
+                   }
+               ],
+    "mediaEvidence":  [
+                          {
+                              "role":  "documentary_evidence",
+                              "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Trilobite_fossil,_Desert_Museum.jpg",
+                              "creditLine":  "Wikimedia Commons · Espécimen fósil de trilobite (referencia comparativa)",
+                              "id":  "ep10-img-1",
+                              "mediaType":  "photograph",
+                              "rightsStatus":  "unknown",
+                              "accessedAt":  "2026-12-03"
+                          },
+                          {
+                              "role":  "artistic_reconstruction",
+                              "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Trilobite_life_restoration.jpg",
+                              "creditLine":  "Wikimedia Commons · Reconstrucción artística de trilobite",
+                              "id":  "ep10-img-2",
+                              "mediaType":  "illustration",
+                              "rightsStatus":  "unknown",
+                              "accessedAt":  "2026-12-03"
+                          }
+                      ],
+    "sources":  [
+                    {
+                        "title":  "Calendario Editorial Geológico — Colombia Fósil (pendiente de cotejo con fuente primaria)",
+                        "year":  2026,
+                        "url":  "https://github.com/jmtechquindio/colombia-fosil",
+                        "id":  "ep10-src-1",
+                        "kind":  "educational",
+                        "accessedAt":  "2026-12-01"
+                    }
+                ],
+    "updatedAt":  "2026-12-01T20:35:51.221Z",
+    "recordType":  "article_topic",
+    "createdAt":  "2026-12-01T20:35:51.221Z"
+}

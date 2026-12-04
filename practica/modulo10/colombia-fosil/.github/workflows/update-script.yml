@@ -1,0 +1,90 @@
+name: Update Episode Script (Auto or Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: 'Knowledge record ID (e.g. ep-08-mosasaurios-cretacico-superior)'
+        required: true
+        type: string
+      mode:
+        description: 'auto (desde registro), manual (texto) o telegram_file (.pdf/.txt/.md desde Telegram)'
+        required: true
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - manual
+          - telegram_file
+      script_text:
+        description: 'Texto del guion para mode=manual'
+        required: false
+        default: ''
+        type: string
+      telegram_file_id:
+        description: 'file_id de Telegram para mode=telegram_file'
+        required: false
+        default: ''
+        type: string
+      file_name:
+        description: 'Nombre del archivo subido en Telegram'
+        required: false
+        default: ''
+        type: string
+      mime_type:
+        description: 'MIME type del archivo subido en Telegram'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-script:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install PDF text extractor (when mode=telegram_file)
+        if: inputs.mode == 'telegram_file'
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+
+      - name: Apply script update
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+          SCRIPT_MODE: ${{ inputs.mode }}
+          SCRIPT_TEXT: ${{ inputs.script_text }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_FILE_ID: ${{ inputs.telegram_file_id }}
+          SCRIPT_FILE_NAME: ${{ inputs.file_name }}
+          SCRIPT_MIME_TYPE: ${{ inputs.mime_type }}
+        run: |
+          node automation/scripts/update-script.mjs
+
+      - name: Commit and push updated script package
+        run: |
+          git config user.name "colombia-fosil-bot"
+          git config user.email "colombia-fosil-bot@users.noreply.github.com"
+          git add docs/paquetes/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(script): ${{ inputs.mode }} update for ${{ inputs.episode_id }}"
+            git push origin main
+          fi
+
+      - name: Send updated script to Telegram for approval
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          node automation/scripts/send-script-approval-telegram.mjs --episode "$EPISODE_ID"

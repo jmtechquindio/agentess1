@@ -1,0 +1,42 @@
+name: Fix Blogger Duplicates
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fix-duplicates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Eliminar posts duplicados de Purussaurus en Blogger
+        env:
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+        run: |
+          # Obtener access token
+          ACCESS_TOKEN=$(curl -s -X POST https://oauth2.googleapis.com/token \
+            -d "refresh_token=${BLOGGER_REFRESH_TOKEN}" \
+            -d "client_id=${CLIENT_ID}" \
+            -d "client_secret=${CLIENT_SECRET}" \
+            -d "grant_type=refresh_token" | python3 -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
+          echo "Access token obtenido"
+
+          # IDs duplicados identificados en run anterior
+          # 990026284674288216  = "Purussaurus neivensis — Caiman gigante..." (duplicado exacto)
+          # 2163350659855820014 = "Purussaurus neivensis: el caiman..." (del XML import, titulo diferente)
+          DUPLICATES="990026284674288216 2163350659855820014"
+
+          for POST_ID in $DUPLICATES; do
+            echo "Eliminando post ID: $POST_ID"
+            STATUS=$(curl -s -o /tmp/del_response.txt -w "%{http_code}" -X DELETE \
+              "https://www.googleapis.com/blogger/v3/blogs/${BLOGGER_BLOG_ID}/posts/${POST_ID}" \
+              -H "Authorization: Bearer ${ACCESS_TOKEN}")
+            echo "HTTP $STATUS: $(cat /tmp/del_response.txt)"
+          done
+
+          # Verificar posts restantes
+          echo "Posts restantes en Blogger:"
+          curl -s "https://www.googleapis.com/blogger/v3/blogs/${BLOGGER_BLOG_ID}/posts?maxResults=20" \
+            -H "Authorization: Bearer ${ACCESS_TOKEN}" | \
+            python3 -c "import sys,json; d=json.load(sys.stdin); items=d.get('items',[]); [print('  -', p.get('id'), p.get('title','')[:70]) for p in items]; print('Total:', len(items))"

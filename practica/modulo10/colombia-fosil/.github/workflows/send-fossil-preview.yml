@@ -1,0 +1,33 @@
+name: Send Fossil Preview to Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: 'Knowledge record ID (opcional; si queda vacío toma el próximo pendiente/en revisión)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  send-fossil-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Send fossil photo, description and characteristics to Telegram
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          node automation/scripts/send-fossil-preview-telegram.mjs

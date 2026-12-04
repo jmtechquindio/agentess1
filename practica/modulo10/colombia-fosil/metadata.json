@@ -1,0 +1,6 @@
+{
+  "name": "Colombia Fósil - Producción & Archivo Paleontológico",
+  "description": "Suite de producción audiovisual y catálogo científico para la serie de 20 microdocumentales sobre la prehistoria, fósiles y geología de Colombia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

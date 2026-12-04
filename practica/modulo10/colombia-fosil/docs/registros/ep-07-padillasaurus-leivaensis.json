@@ -1,0 +1,113 @@
+{
+  "id": "ep-07-padillasaurus-leivaensis",
+  "recordType": "taxon",
+  "title": "Padillasaurus leivaensis — El primer dinosaurio saurópodo braquiosáurido descrito en Colombia",
+  "scientificName": "Padillasaurus leivaensis Carballido et al., 2015",
+  "commonNames": [
+    "Padillasaurio",
+    "Dinosaurio saurópodo de Villa de Leyva"
+  ],
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Saurischia",
+    "family": "Brachiosauridae",
+    "genus": "Padillasaurus",
+    "species": "leivaensis",
+    "determinationQualifier": "none"
+  },
+  "geologicalAge": {
+    "eon": "Fanerozoico",
+    "era": "Mesozoico",
+    "period": "Cretácico",
+    "epoch": "Cretácico Inferior",
+    "stage": "Barremiano",
+    "olderMa": 129.4,
+    "youngerMa": 125.0,
+    "ageBasis": "Bioestratigrafía de ammonites en Formación Paja (Miembro Arcillolitas Abigarradas)",
+    "uncertainty": "Datación bioestratigráfica estándar del Barremiano temprano."
+  },
+  "stratigraphy": {
+    "group": null,
+    "formation": "Formación Paja",
+    "member": "Miembro Arcillolitas Abigarradas",
+    "source": "src-carballido-2015"
+  },
+  "locality": {
+    "country": "Colombia",
+    "department": "Boyacá",
+    "municipality": "Villa de Leyva",
+    "site": "Ricaurte Alto / Villa de Leyva",
+    "precision": "site",
+    "source": "src-carballido-2015"
+  },
+  "specimen": {
+    "catalogNumber": "JACVM 0001",
+    "repositoryInstitution": "Centro de Investigaciones Paleontológicas (CIP), Villa de Leyva",
+    "material": "Serie articulada de vértebras caudales (caudales 1 a 8 con arcos hemales)",
+    "typeStatus": "Holotipo",
+    "catalogUrl": null
+  },
+  "summary": "Primer dinosaurio saurópodo descrito formalmente para Colombia y único braquiosáurido conocido en el Cretácico de Gondwana al momento de su publicación (Carballido et al., 2015). Holotipo JACVM 0001 custodiado en el Centro de Investigaciones Paleontológicas de Villa de Leyva.",
+  "claims": [
+    {
+      "id": "ep07-c1",
+      "text": "Padillasaurus leivaensis fue descrito por Carballido, Pol, Parra Ruge, Padilla Bernal, Páramo-Fonseca y Etayo-Serna (2015) en Journal of Systematic Palaeontology a partir del holotipo JACVM 0001.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-carballido-2015"
+      ],
+      "supportingLocation": "J. Syst. Palaeontol. 13(9): 773–797",
+      "status": "supported",
+      "notes": "Holotipo custodiado en el CIP de Villa de Leyva."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-carballido-2015",
+      "kind": "primary_article",
+      "title": "A new Early Cretaceous brachiosaurid (Dinosauria, Neosauropoda) from northwestern Gondwana (Villa de Leiva, Colombia)",
+      "authors": [
+        "Carballido, J. L.",
+        "Pol, D.",
+        "Parra Ruge, M. L.",
+        "Padilla Bernal, S.",
+        "Páramo-Fonseca, M. E.",
+        "Etayo-Serna, F."
+      ],
+      "year": 2015,
+      "publisherOrJournal": "Journal of Systematic Palaeontology",
+      "doi": "10.1080/14772019.2014.998981",
+      "url": "https://doi.org/10.1080/14772019.2014.998981",
+      "pages": "773-797",
+      "accessedAt": "2026-11-29"
+    }
+  ],
+  "mediaEvidence": [
+    {
+      "id": "ep07-m1",
+      "mediaType": "reconstruction",
+      "role": "artistic_reconstruction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giraffatitan_DB.jpg",
+      "specimenId": null,
+      "creator": "Dmitry Bogdanov",
+      "institution": "Wikimedia Commons",
+      "creditLine": "Dmitry Bogdanov · Public domain · Wikimedia Commons (Recurso contextual; no representa el holotipo JACVM 0001)",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsStatus": "verified_open",
+      "attributionRequired": false,
+      "accessedAt": "2026-12-01"
+    }
+  ],
+  "editorialStatus": "verified",
+  "review": {
+    "reviewer": "Jorge (aprobación explícita) · Equipo Editorial Colombia Fósil",
+    "reviewedAt": "2026-12-01",
+    "decisionNotes": "Aprobado por Jorge el 2026-12-01. Fuente primaria verificada (Carballido et al., 2015, DOI 10.1080/14772019.2014.998981) y recurso contextual de Wikimedia Commons con licencia abierta verificada.",
+    "conflicts": []
+  },
+  "createdAt": "2026-11-29T19:00:00-05:00",
+  "updatedAt": "2026-12-01T11:38:00-05:00"
+}

@@ -1,0 +1,186 @@
+{
+  "id": "ep-05-pterygotus-cf-bolivianus",
+  "recordType": "specimen",
+  "title": "Pterygotus cf. P. bolivianus — Euriptérido del Devónico de la Formación Cuche",
+  "scientificName": "Pterygotus cf. P. bolivianus",
+  "commonNames": [
+    "Euriptérido de la Formación Cuche",
+    "Escorpión marino paleozoico (denominación divulgativa)"
+  ],
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Merostomata",
+    "order": "Eurypterida",
+    "family": "Pterygotidae",
+    "genus": "Pterygotus",
+    "species": "bolivianus",
+    "determinationQualifier": "cf."
+  },
+  "geologicalAge": {
+    "eon": "Fanerozoico",
+    "era": "Paleozoico",
+    "period": "Devónico",
+    "epoch": "Devónico Tardío",
+    "stage": "Frasniano",
+    "olderMa": null,
+    "youngerMa": null,
+    "ageBasis": "Asignación bioestratigráfica de la Formación Cuche en Olive et al. (2019)",
+    "uncertainty": "La afinidad específica a Pterygotus bolivianus mantiene calificador 'cf.' y existen debates taxonómicos posteriores sobre restos devónicos suramericanos."
+  },
+  "stratigraphy": {
+    "group": null,
+    "formation": "Formación Cuche",
+    "member": null,
+    "source": "src-olive-2019"
+  },
+  "locality": {
+    "country": "Colombia",
+    "department": "Boyacá",
+    "municipality": null,
+    "site": "Tunguaquita, Macizo de Floresta",
+    "precision": "site",
+    "source": "src-olive-2019"
+  },
+  "specimen": {
+    "catalogNumber": "SGC-MGJRG.2018.I.5",
+    "repositoryInstitution": "Museo Geológico Nacional José Royo y Gómez — Servicio Geológico Colombiano (SGC)",
+    "material": "Ramus fragmentario de quelícera",
+    "typeStatus": "Ejemplar referido / figurado",
+    "catalogUrl": null
+  },
+  "summary": "Primer registro de euriptérido descrito para Colombia, basado en un fragmento de quelícera (SGC-MGJRG.2018.I.5) hallado en la Formación Cuche (Frasniano, Boyacá) e inicialmente asignado con cautela taxonómica a Pterygotus cf. P. bolivianus.",
+  "claims": [
+    {
+      "id": "ep05-c1",
+      "text": "El ejemplar SGC-MGJRG.2018.I.5, un fragmento de ramus de quelícera recolectado en Tunguaquita (Formación Cuche, Boyacá), corresponde al primer euriptérido descrito oficialmente para Colombia.",
+      "claimType": "published_result",
+      "sourceIds": [
+        "src-olive-2019"
+      ],
+      "supportingLocation": "Journal of Vertebrate Paleontology 39(3): e1620247 (DOI verificado; pendiente cotejo de figura/página exacta en PDF completo)",
+      "status": "supported",
+      "notes": null
+    },
+    {
+      "id": "ep05-c2",
+      "text": "La asignación taxonómica inicial se registró con el calificador abierto Pterygotus cf. P. bolivianus y su atribución exacta sigue sujeta a revisión comparativa en literatura posterior.",
+      "claimType": "interpretation",
+      "sourceIds": [
+        "src-olive-2019"
+      ],
+      "supportingLocation": "Journal of Vertebrate Paleontology 39(3): e1620247 (se requiere cotejo adicional con revisiones taxonómicas posteriores)",
+      "status": "disputed",
+      "notes": "No presentar como especie plenamente confirmada ni extrapolar tamaño gigante sin base osteológica/cuticular."
+    },
+    {
+      "id": "ep05-c3",
+      "text": "La Formación Cuche expuesta en el área de Floresta (Boyacá) fue estudiada estratigráficamente por Mojica & Villarroel (1984) y su fauna de vertebrados devónicos fue descrita por Janvier & Villarroel (2000).",
+      "claimType": "historical_context",
+      "sourceIds": [
+        "src-mojica-1984",
+        "src-janvier-2000"
+      ],
+      "supportingLocation": "Mojica & Villarroel (1984), Geología Colombiana 13, 55–79; Janvier & Villarroel (2000), Palaeontology",
+      "status": "supported",
+      "notes": "Ninguna de estas dos publicaciones históricas describe el ejemplar de euriptérido SGC-MGJRG.2018.I.5."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-olive-2019",
+      "kind": "primary_article",
+      "title": "New insights into Late Devonian vertebrates and associated fauna from the Cuche Formation (Floresta Massif, Colombia)",
+      "authors": [
+        "Olive, S.",
+        "Pradel, A.",
+        "Martínez-Pérez, C.",
+        "Janvier, P.",
+        "Lamsdell, J. C.",
+        "Guériau, P.",
+        "Rabet, N.",
+        "Duranleau-Gagnon, P.",
+        "Cárdenas, A.",
+        "Zapata Ramírez, P. A.",
+        "Botella, H."
+      ],
+      "year": 2019,
+      "publisherOrJournal": "Journal of Vertebrate Paleontology",
+      "doi": "10.1080/02724634.2019.1620247",
+      "url": "https://doi.org/10.1080/02724634.2019.1620247",
+      "pages": "e1620247",
+      "accessedAt": "2026-11-27"
+    },
+    {
+      "id": "src-mojica-1984",
+      "kind": "primary_article",
+      "title": "Contribución al conocimiento de las unidades paleozoicas del área de Floresta (Cordillera Oriental Colombiana; Departamento de Boyacá) y en especial al de la Formación Cuche",
+      "authors": [
+        "Mojica, J.",
+        "Villarroel, C."
+      ],
+      "year": 1984,
+      "publisherOrJournal": "Geología Colombiana",
+      "doi": null,
+      "url": "https://revistas.unal.edu.co/index.php/geocol",
+      "pages": "55-79",
+      "accessedAt": "2026-11-27"
+    },
+    {
+      "id": "src-janvier-2000",
+      "kind": "primary_article",
+      "title": "Devonian vertebrates from Colombia",
+      "authors": [
+        "Janvier, P.",
+        "Villarroel, C."
+      ],
+      "year": 2000,
+      "publisherOrJournal": "Palaeontology",
+      "doi": null,
+      "url": "https://www.palass.org/publications/palaeontology-journal",
+      "pages": null,
+      "accessedAt": "2026-11-27"
+    }
+  ],
+  "mediaEvidence": [
+    {
+      "id": "ep05-img-pterygotus-reconstruction-cc0",
+      "mediaType": "illustration",
+      "role": "contextual",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Pterygotus_in_enviroment.jpg",
+      "specimenId": null,
+      "creator": "Paleobiome",
+      "institution": "Wikimedia Commons",
+      "creditLine": "Paleobiome (CC0, Wikimedia Commons) — recurso contextual de género Pterygotus, no corresponde al ejemplar colombiano SGC-MGJRG.2018.I.5",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "rightsStatus": "verified_open",
+      "attributionRequired": false,
+      "accessedAt": "2026-11-28"
+    },
+    {
+      "id": "ep05-img-pterygotus-anglicus-ccbysa",
+      "mediaType": "illustration",
+      "role": "contextual",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/20201227_Pterygotus_anglicus.png",
+      "specimenId": null,
+      "creator": "Junnn11",
+      "institution": "Wikimedia Commons",
+      "creditLine": "Junnn11 (CC BY-SA 4.0, Wikimedia Commons) — reconstrucción comparativa de Pterygotus anglicus, no del ejemplar colombiano SGC-MGJRG.2018.I.5",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "verified_open",
+      "attributionRequired": true,
+      "accessedAt": "2026-11-28"
+    }
+  ],
+  "editorialStatus": "verified",
+  "review": {
+    "reviewer": "Aprobación humana (flujo de prueba Telegram + YouTube)",
+    "reviewedAt": "2026-11-28",
+    "decisionNotes": "Aprobado por el usuario para cierre de pruebas con cautela taxonómica estricta ('cf.'), especificando fragmento SGC-MGJRG.2018.I.5 (Olive et al., 2019) y rotulando los recursos de Wikimedia Commons como reconstrucción artística / recurso contextual.",
+    "conflicts": []
+  },
+  "createdAt": "2026-11-27T08:55:00-05:00",
+  "updatedAt": "2026-11-28T18:36:00-05:00"
+}
